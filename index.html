@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shireen Ansari portfolio</title>
+<meta name="description" content="Shireen Ansari: Python, machine learning and RAG developer. Projects, demos, experience and contact.">
+<meta name="theme-color" content="#0c1c22">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shireen Ansari: Python, ML and RAG developer">
+<meta property="og:description" content="Projects you can play with: an xG football game, an IEEE-published RAG system, a ukulele app that listens, and more. Open to freelance and contract work.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1c22;--deep:#081419;--panel:#11272e;--panel2:#163139;--line:#25464f;--ink:#eef3f1;--mute:#a3bbbc;--acc:#ff5a36;--acc2:#ffb199;--moon:#f6ecc9;--grass:#2c7446}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.08;margin:0;font-weight:600}
+h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.01em;max-width:22ch}
+h3{font-size:clamp(22px,2.4vw,30px)}
+p{margin:0 0 .9em;max-width:66ch}
+a{color:var(--acc2)}
+a:hover{color:#fff}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.scroll{overflow-x:auto}
+.lede{color:var(--mute);font-size:clamp(17px,1.5vw,19px);max-width:60ch;margin-top:14px}
+.small{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--acc2);color:#fff}
+.btn.hot{background:var(--acc);border-color:var(--acc);color:#1a0904}
+.btn.hot:hover{background:#ff7656;color:#1a0904}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.tags li{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel2);color:var(--mute);border:1px solid var(--line)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:30;background:rgba(8,20,25,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(37,70,79,.6)}
+header.nav .in{display:flex;align-items:center;gap:16px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+.mark{font-family:Sora,sans-serif;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap;font-size:17px}
+.mark span{color:var(--acc)}
+nav.links{display:flex;gap:4px;flex:1;white-space:nowrap}
+nav.links a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:10px 10px;border-radius:8px}
+nav.links a:hover{color:#fff;background:var(--panel)}
+.termbtn{flex:none;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute);font:14px "JetBrains Mono",ui-monospace,monospace}
+.termbtn:hover{color:#fff;border-color:var(--acc2)}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-start;overflow:hidden;background:#0b1a22}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero .copy{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;padding:clamp(56px,10vh,120px) max(5vw,16px) 0;pointer-events:none}
+.hero .copy>*{pointer-events:auto;max-width:600px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:999px;background:rgba(8,20,25,.7);border:1px solid var(--line);font-size:14px;color:var(--ink);margin-bottom:22px}
+.status i{width:9px;height:9px;border-radius:50%;background:#5fe0a0;box-shadow:0 0 0 4px rgba(95,224,160,.18)}
+.hero .lede{color:#d5e2e1;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hero .row{margin-top:26px}
+.hint{margin-top:22px;font-size:14px;color:#b9cccb}
+.hint kbd{font:13px "JetBrains Mono",monospace;padding:1px 7px;border:1px solid var(--line);border-radius:5px;background:rgba(8,20,25,.7)}
+@media (max-width:700px){.hero .copy{padding-top:130px}}
+#startip{position:absolute;z-index:3;pointer-events:none;padding:8px 12px;border-radius:10px;background:rgba(8,20,25,.92);border:1px solid var(--acc);font-size:14px;max-width:240px;opacity:0;transform:translate(-50%,calc(-100% - 18px));transition:opacity .15s}
+#startip b{display:block;font-family:Sora,sans-serif}
+
+/* figures */
+.figs{background:var(--deep);border-block:1px solid var(--line)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.fig b{display:block;font-family:Sora,sans-serif;font-size:clamp(34px,4.4vw,54px);line-height:1;color:var(--ink)}
+.fig span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
+@media (max-width:700px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+
+/* featured */
+.work-head{margin-bottom:clamp(24px,4vw,48px)}
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.feat:nth-of-type(even) .demo{order:-1}
+.feat .meta{color:var(--acc2);font-size:15px;font-weight:600;margin-bottom:10px}
+.feat h3{margin-bottom:14px}
+.feat ul.did{padding-left:20px;margin:0 0 6px;color:#d6e1e0}
+.feat ul.did li{margin-bottom:8px}
+.feat .row{margin-top:18px}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2vw,22px);position:relative}
+.demo .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:12px}
+.demo .cap b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}.feat:nth-of-type(even) .demo{order:0}}
+
+/* pitch demo */
+#pitch{width:100%;height:auto;display:block;border-radius:10px;cursor:crosshair;touch-action:manipulation}
+.readout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin-top:14px}
+.readout .xg{font-family:Sora,sans-serif;font-size:44px;line-height:1;grid-row:span 2}
+.readout .bnd{font-weight:600;font-size:18px}
+.bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
+.bands button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-size:13px;font-weight:600;padding:4px}
+.bands button:disabled{opacity:.45;cursor:default}
+.bands button.mine{border-color:var(--acc);background:rgba(255,90,54,.18)}
+.bands button.model{box-shadow:inset 0 0 0 2px #5fe0a0}
+.gamebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.gamebar .msg{font-size:15px;color:#d6e1e0;flex:1 1 220px}
+
+/* rag demo */
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.steps span{font-size:13px;padding:6px 10px;border-radius:8px;background:var(--panel2);color:var(--mute);border:1px solid var(--line);transition:background .2s,color .2s}
+.steps span.on{background:rgba(255,90,54,.2);color:#fff;border-color:var(--acc)}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;min-height:46px;font-size:16px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--deep)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.chips button{font-size:13px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute)}
+.chips button:hover,.chips button[aria-pressed=true]{color:#fff;border-color:var(--acc2)}
+.hit{padding:10px 12px;border-radius:10px;background:var(--deep);border:1px solid var(--line);margin-bottom:8px;font-size:15px}
+.hit .sc{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-bottom:4px}
+.hit .sc i{display:block;height:6px;border-radius:3px;background:var(--acc);min-width:4px}
+.prompt{font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;background:var(--deep);border:1px dashed var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;color:#cfdcdb;margin-top:10px;max-height:220px;overflow:auto}
+
+/* uke */
+.uke{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px;align-items:center}
+#fret{width:100%;max-width:180px;height:auto;display:block;margin:0 auto}
+#fret line.s{transform-box:fill-box;transform-origin:center}
+#fret line.s.buzz{animation:buzz .5s linear}
+@keyframes buzz{0%,100%{transform:translateX(0)}20%{transform:translateX(1.6px)}40%{transform:translateX(-1.4px)}60%{transform:translateX(1px)}80%{transform:translateX(-.6px)}}
+.chord-now{font-family:Sora,sans-serif;font-size:56px;line-height:1}
+.ckeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.ckeys button{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-family:Sora,sans-serif;font-size:20px;position:relative}
+.ckeys button small{position:absolute;top:4px;right:8px;font:12px Inter,sans-serif;color:var(--mute)}
+.ckeys button.on{border-color:var(--acc);background:rgba(255,90,54,.18)}
+@media (max-width:460px){.uke{grid-template-columns:minmax(0,1fr)}}
+
+/* rbac */
+.rb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ladder button{width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;min-height:40px;padding:4px 10px;border-radius:9px;border:1px solid var(--line);background:var(--deep);font-size:14px}
+.ladder b{font-family:"JetBrains Mono",monospace;font-weight:400;color:var(--mute);font-size:13px}
+.ladder em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--mute);white-space:nowrap}
+.ladder .me{border-color:var(--acc);background:rgba(255,90,54,.14)}
+.ladder .me em{background:var(--acc);color:#1a0904}
+.ladder .can em{background:rgba(95,224,160,.16);color:#9ff0c6}
+.ladder .tgt{box-shadow:inset 0 0 0 2px #5fe0a0}
+.ladder .lock{opacity:.6}
+.perm{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.perm button{font-size:13px;min-height:38px;padding:4px 10px;border-radius:9px;border:1px solid var(--line);background:var(--deep);color:var(--mute)}
+.perm button.has{background:rgba(95,224,160,.16);color:#c9f7df;border-color:#3d8f6a}
+.perm button.no{border-style:dashed}
+.toast{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--deep);border:1px solid var(--line);min-height:44px}
+.toast.bad{border-color:var(--acc);color:#ffd0c4}
+.toast.good{border-color:#3d8f6a;color:#c9f7df}
+.audit{list-style:none;margin:10px 0 0;padding:0;font:12.5px/1.5 "JetBrains Mono",monospace;color:var(--mute);max-height:120px;overflow:auto}
+.lvl{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.lvl button{min-width:44px;min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--deep);font:13px "JetBrains Mono",monospace}
+.lvl button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1a0904}
+@media (max-width:560px){.rb{grid-template-columns:minmax(0,1fr)}}
+
+/* yap */
+.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.card{flex:0 0 100%;scroll-snap-align:start;border-radius:16px;padding:26px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.card .k{font-size:15px;opacity:.85}
+.card .v{font-family:Sora,sans-serif;font-size:clamp(30px,4vw,46px);line-height:1.05;margin:12px 0}
+.card p{font-size:16px;margin:0}
+.c1{background:#ff8fab;color:#2a0812}.c2{background:#ffd36e;color:#2b1d00}.c3{background:#8ed1ff;color:#03202f}.c4{background:#c3f0a8;color:#10240a}
+.deckbar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+.sq{min-width:46px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-size:18px}
+
+/* oops */
+.phone{max-width:360px;margin:0 auto;border-radius:34px;padding:12px;background:#05090b;border:1px solid #2b3b40;box-shadow:inset 0 0 0 2px #182329}
+.screen{border-radius:24px;background:#fff4f6;color:#2c1320;padding:18px 16px 20px;min-height:420px}
+.screen .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.screen h4{margin:0;font:700 20px Sora,sans-serif}
+.screen .saved{font-size:13px;font-weight:600;color:#a3264f}
+.paisa{background:#ffe1ea;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;margin:8px 0 14px}
+.screen form{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}
+.screen input{min-height:44px;font-size:16px;border-radius:12px;border:1px solid #f1b8c8;background:#fff;padding:8px 10px;color:#2c1320}
+.screen form button{grid-column:1/-1;min-height:44px;border-radius:12px;border:0;background:#2c1320;color:#fff;font-weight:600}
+.jail{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.jail li{background:#fff;border:1px solid #f6cad6;border-radius:14px;padding:10px 12px}
+.jail .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.jail .clock{font:13px "JetBrains Mono",monospace;color:#a3264f;margin:2px 0 8px}
+.jail .acts{display:flex;gap:6px}
+.jail .acts button{flex:1;min-height:38px;border-radius:10px;border:1px solid #f1b8c8;background:#fff4f6;color:#2c1320;font-size:13px;font-weight:600}
+.jail .acts button.free{background:#2c1320;color:#fff;border-color:#2c1320}
+
+/* more */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 28px}
+.filters button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-size:15px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.proj .st{font-size:13px;font-weight:600;margin-bottom:8px;color:var(--mute)}
+.proj .st.live{color:#8eeabb}.proj .st.wip{color:var(--acc2)}
+.proj h3{font-size:21px;margin-bottom:10px}
+.proj p{font-size:15px;color:#d0dddc;margin-bottom:8px}
+.proj .row{margin-top:auto;padding-top:14px;gap:14px}
+.proj .row a{font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.proj[hidden]{display:none}
+
+/* skills */
+.skills{background:var(--deep)}
+.sk{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.sk button{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:15px}
+.sk button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1a0904;font-weight:600}
+.sk button span{color:var(--mute);font-size:13px;margin-left:6px}
+.sk button[aria-pressed=true] span{color:#3a1006}
+.proof{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.proof a{display:block;padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.proof a:hover{border-color:var(--acc2)}
+.proof a small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+
+/* journey */
+.axis,.jrow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center}
+.axis{margin-top:28px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.axis .yrs{display:flex;justify-content:space-between}
+.jrow{padding:14px 0;border-bottom:1px solid rgba(37,70,79,.6)}
+.jrow h4{margin:0;font:600 17px Sora,sans-serif}
+.jrow .w{font-size:14px;color:var(--mute)}
+.track{position:relative;height:14px;background:rgba(37,70,79,.35);border-radius:7px}
+.track i{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--lake,#3d8f9a)}
+.track i.ml{background:var(--acc)}.track i.ed{background:#6aa8b3}.track i.web{background:#ffb199}.track i.now{background:#5fe0a0}
+.jrow .d{grid-column:2;font-size:15px;color:#d0dddc;margin-top:8px}
+.jrow .d p{margin:0 0 4px}
+@media (max-width:760px){.axis{display:none}.jrow{grid-template-columns:minmax(0,1fr);gap:8px}.jrow .d{grid-column:1}}
+
+/* paper */
+.paper{background:var(--moon);color:#1d1a12}
+.paper .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+.paper h2{max-width:30ch;font-size:clamp(26px,3vw,38px)}
+.paper .who{margin-top:16px;font-size:17px}
+.paper a{color:#8a2410}
+.paper .btn{background:#1d1a12;color:var(--moon);border-color:#1d1a12}
+.paper .btn:hover{color:#fff}
+.flow{display:grid;gap:8px}
+.flow div{padding:10px 14px;border-radius:10px;background:#fff9e6;border:1px solid #e3d6a8;font-size:15px}
+.flow div:nth-child(odd){margin-left:0}.flow div:nth-child(2){margin-left:6%}.flow div:nth-child(3){margin-left:12%}.flow div:nth-child(4){margin-left:18%}.flow div:nth-child(5){margin-left:24%}
+@media (max-width:760px){.paper .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* certs */
+.certs{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.certs li{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:15px}
+.certs li span{display:block;color:var(--mute);font-size:14px}
+
+/* hire */
+.hire{background:var(--acc);color:#1a0904}
+.hire h2{max-width:24ch}
+.hire .lede{color:#3a1006}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.offers div{background:#fff3ee;border-radius:16px;padding:22px}
+.offers h3{font-size:21px;margin-bottom:10px}
+.offers p{font-size:15px;margin-bottom:8px}
+.offers small{display:block;font-size:14px;color:#7a2a17}
+.contact{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:32px}
+.contact .btn{background:#1a0904;color:#fff;border-color:#1a0904}
+.contact .btn.lite{background:transparent;color:#1a0904;border-color:#1a0904}
+.contact code{font:16px "JetBrains Mono",monospace;background:#fff3ee;padding:10px 14px;border-radius:10px}
+@media (max-width:860px){.offers{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--deep);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* terminal */
+#term{position:fixed;inset:auto 16px 16px auto;width:min(620px,calc(100vw - 32px));height:min(420px,70vh);z-index:50;background:#050c10;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;font:14px/1.55 "JetBrains Mono",ui-monospace,monospace}
+#term[hidden]{display:none}
+#term .bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line);color:var(--mute);font-size:13px}
+#term .bar button{min-width:44px;min-height:36px;border:0;background:transparent;color:var(--mute);font-size:18px}
+#tout{flex:1;overflow:auto;padding:12px 14px;white-space:pre-wrap;color:#cfe3e1}
+#tout .c{color:var(--acc2)}#tout .g{color:#8eeabb}
+#term form{display:flex;gap:8px;padding:8px 14px 12px;border-top:1px solid rgba(37,70,79,.5)}
+#term form span{color:var(--acc)}
+#tin{flex:1;background:transparent;border:0;outline:0;font:16px "JetBrains Mono",monospace;color:#fff}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="in">
+    <a class="mark" href="#top">Shireen<span>.</span></a>
+    <nav class="links scroll" aria-label="Sections">
+      <a href="#work">Work</a><a href="#more">All projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#paper">Paper</a><a href="#hire">Hire me</a>
+    </nav>
+    <button class="termbtn" id="termOpen" type="button" aria-label="Open terminal">&gt;_ terminal</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <canvas id="sky" aria-label="An illustrated night over Dal Lake in Srinagar: snow mountains, a moon, a shikara boat with a lantern. Six bright stars are projects; tap one to jump to it." role="img"></canvas>
+  <div id="startip" aria-hidden="true"></div>
+  <div class="copy">
+    <div class="status"><i></i>Open to freelance and contract work, remote</div>
+    <h1>Shireen Ansari</h1>
+    <p class="lede">I build machine-learning things people can actually use: a RAG system published at IEEE, an expected-goals model inside a football game, a journal that answers in your own words, and a ukulele teacher that listens.</p>
+    <div class="row">
+      <a class="btn hot" href="#work">Play with my work</a>
+      <a class="btn" href="#hire">Work with me</a>
+    </div>
+    <p class="hint">The bright stars are projects: tap one. Or press <kbd>`</kbd> for a terminal.</p>
+  </div>
+</section>
+
+<section class="figs band" aria-label="At a glance" style="padding-block:clamp(28px,4vw,48px)">
+  <div class="wrap">
+    <div class="fig"><b>15</b><span>public projects on GitHub</span></div>
+    <div class="fig"><b>5</b><span>apps live on the web today</span></div>
+    <div class="fig"><b>1</b><span>IEEE paper, CISCT 2026</span></div>
+    <div class="fig"><b>3</b><span>roles: ML engineer, research intern, web developer</span></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <h2>Six projects you can poke at right here</h2>
+      <p class="lede">Each one has a small working piece of it in this page. They are simplified so they run in your browser; the real apps are one click away.</p>
+    </div>
+
+    <!-- PitchSense -->
+    <article class="feat" id="pitchsense">
+      <div>
+        <div class="meta">Machine learning · football · live game</div>
+        <h3>PitchSense: can you read a chance better than a model?</h3>
+        <p>"How likely was that shot to score?" Fans argue about it forever. Expected goals (xG) answers it with data, so I trained an xG model and built a free browser game around it.</p>
+        <ul class="did">
+          <li>Trained on about <b>45,000 real shots</b> from StatsBomb open data: 7,509 from six international tournaments plus 37,488 from four 2015/16 club leagues.</li>
+          <li>Features from each shot's freeze-frame: distance, angle, and how many defenders stand in the way. Compared <b>logistic regression and XGBoost</b>.</li>
+          <li>Tested on whole tournaments held out from training: <b>0.795 AUC</b>.</li>
+          <li>The game: an academy of 26 beginner lessons, a World Tour career with a boss fight against the model, a Daily Challenge and shared leaderboards.</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>Pandas</li><li>scikit-learn</li><li>XGBoost</li><li>StatsBomb data</li></ul>
+        <div class="row">
+          <a class="btn hot" href="https://shireenaqeel.github.io/pitchsense/">Play the game</a>
+          <a class="btn" href="https://github.com/shireenaqeel/pitchsense">Code</a>
+        </div>
+      </div>
+      <div class="demo" aria-label="PitchSense demo">
+        <div class="cap"><b>Click anywhere to take a shot</b><span id="ps-mode">Sandbox</span></div>
+        <svg id="pitch" viewBox="0 -24 680 400" role="img" aria-label="Attacking half of a football pitch. Click to place a shot and see its chance of scoring.">
+          <defs><pattern id="mow" width="680" height="80" patternUnits="userSpaceOnUse"><rect width="680" height="40" fill="#2f7a4a"/><rect y="40" width="680" height="40" fill="#2a6f43"/></pattern></defs>
+          <rect x="-10" y="-24" width="700" height="430" fill="#24613b"/>
+          <rect x="0" y="0" width="680" height="400" fill="url(#mow)"/>
+          <g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.5">
+            <rect x="0" y="0" width="680" height="420"/>
+            <rect x="138.4" y="0" width="403.2" height="165"/>
+            <rect x="248.4" y="0" width="183.2" height="55"/>
+            <path d="M266.9 165 A91.5 91.5 0 0 0 413.1 165"/>
+            <rect x="303.4" y="-18" width="73.2" height="18" fill="rgba(255,255,255,.14)"/>
+          </g>
+          <circle cx="340" cy="110" r="3.5" fill="#fff"/>
+          <polygon id="tri" points="" fill="rgba(255,90,54,.28)" stroke="rgba(255,177,153,.8)" stroke-width="1.5"/>
+          <g id="shot" visibility="hidden"><circle r="13" fill="rgba(0,0,0,.25)" cx="2" cy="3"/><circle r="11" fill="#fff" stroke="#111" stroke-width="2"/><path d="M-4 -5 L4 -5 L6 2 L0 7 L-6 2Z" fill="#111"/></g>
+        </svg>
+        <div class="readout" aria-live="polite">
+          <div class="xg" id="ps-xg">–</div>
+          <div class="bnd" id="ps-band">Pick a spot on the pitch</div>
+          <div class="small" id="ps-why">Distance and angle to goal decide the number.</div>
+        </div>
+        <div class="bands" id="ps-bands" aria-label="Chance bands"></div>
+        <div class="gamebar">
+          <div class="msg" id="ps-msg">Or play five rounds: you call the band, then the model does.</div>
+          <button class="btn hot" id="ps-play" type="button">Play 5 shots</button>
+        </div>
+        <p class="small" style="margin:12px 0 0">This in-page version is a toy logistic model on distance and angle only, so it runs instantly. The real one also reads defender positions and was trained in Python.</p>
+      </div>
+    </article>
+
+    <!-- RAG -->
+    <article class="feat" id="rag">
+      <div>
+        <div class="meta">Generative AI · published at IEEE · live app</div>
+        <h3>Web Q&amp;A: answers grounded in the page, not guessed</h3>
+        <p>General chatbots answer confidently even when they have never read the page you mean. This app reads any live web page first and answers only from what it found.</p>
+        <ul class="did">
+          <li>A <b>RAG pipeline</b>: scrape the page, split it into chunks, embed them with MiniLM sentence-transformers, search with <b>FAISS</b>, answer with <b>Llama-3.1-8B on Groq</b>.</li>
+          <li>Judging answers by hand doesn't scale, so every answer gets an automatic <b>6-metric evaluation</b>: groundedness, readability, toxicity, BLEU, ROUGE-1/2/L and semantic similarity, drawn as radar and bar charts.</li>
+          <li>Co-authored the paper on it at <b>IEEE CISCT 2026</b>.</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>FAISS</li><li>Sentence-Transformers</li><li>Groq Llama-3.1</li><li>Streamlit</li></ul>
+        <div class="row">
+          <a class="btn hot" href="https://ragforwebdomain.streamlit.app/">Try the live app</a>
+          <a class="btn" href="https://github.com/shireenaqeel/A-Retrieval-Augmented-Chatbot-System-for-Domain-Specific-Question-Answering">Code</a>
+          <a class="btn" href="#paper">The paper</a>
+        </div>
+      </div>
+      <div class="demo" aria-label="Retrieval demo">
+        <div class="cap"><b>Ask a question about this project</b><span>retrieval runs in your browser</span></div>
+        <div class="steps" id="rag-steps"><span>Scrape</span><span>Chunk</span><span>Embed</span><span>Search</span><span>Prompt</span><span>Evaluate</span></div>
+        <form class="ask" id="rag-form"><label for="rag-q" class="small" hidden>Question</label><input id="rag-q" autocomplete="off" placeholder="e.g. Which model writes the answers?"><button class="btn hot" type="submit">Ask</button></form>
+        <div class="chips" id="rag-chips"></div>
+        <div id="rag-out" aria-live="polite"></div>
+        <p class="small" style="margin:12px 0 0">The page being searched is a short write-up of this project, cut into 8 chunks. Here the ranking uses TF-IDF so it works offline; the real app uses MiniLM embeddings, which match meaning instead of exact words, and then calls the model.</p>
+      </div>
+    </article>
+
+    <!-- Ukoala -->
+    <article class="feat" id="ukoala">
+      <div>
+        <div class="meta">Machine learning on audio · education · games</div>
+        <h3>Ukoala: a ukulele teacher that listens to you play</h3>
+        <p>A free, step-by-step ukulele course from zero: chords, clean switches, strumming in rhythm, real songs. Practice feels like a game instead of homework.</p>
+        <ul class="did">
+          <li><b>Ear Trainer:</b> play a chord into the mic and the app names it. The server turns the clip into a 12-bin chroma feature with a pure-numpy FFT, and a classifier trained on synthetic audio from the app's own synth predicts the chord.</li>
+          <li><b>Smart Journey:</b> four small personal models learn from your practice: a learning curve for chord switching, a tempo model and a half-life memory model that schedules reviews.</li>
+          <li><b>Chord Drop</b>, a falling-chords rhythm game, plus XP, streaks, mastery stars and a koala you dress up with leaves you earn.</li>
+          <li>Planned in 16 phases and finished all 16. Ships as one Python process in Docker.</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>NiceGUI</li><li>numpy</li><li>scikit-learn</li><li>SQLite</li><li>Docker</li></ul>
+        <div class="row"><a class="btn" href="https://github.com/shireenaqeel/uke101">Code</a></div>
+      </div>
+      <div class="demo" aria-label="Ukulele demo">
+        <div class="cap"><b>Strum a chord (sound on)</b><span>keys 1 to 6 work too</span></div>
+        <div class="uke">
+          <svg id="fret" viewBox="0 0 200 262" role="img" aria-label="Ukulele fretboard showing where to press for the chosen chord">
+            <rect x="24" y="30" width="152" height="224" rx="4" fill="#5a3a22"/>
+            <rect x="24" y="26" width="152" height="8" fill="#efe6d2"/>
+            <g stroke="#c9b892" stroke-width="2"><line x1="24" x2="176" y1="86" y2="86"/><line x1="24" x2="176" y1="142" y2="142"/><line x1="24" x2="176" y1="198" y2="198"/><line x1="24" x2="176" y1="254" y2="254"/></g>
+            <g fill="#efe6d2" opacity=".55"><circle cx="100" cy="170" r="5"/></g>
+            <g id="strs" stroke="#f3f0e8"></g>
+            <g id="dots"></g>
+            <g fill="#a3bbbc" font-size="14" font-family="Inter,sans-serif" text-anchor="middle"><text x="40" y="17">G</text><text x="80" y="17">C</text><text x="120" y="17">E</text><text x="160" y="17">A</text></g>
+          </svg>
+          <div>
+            <div class="small">Now playing</div>
+            <div class="chord-now" id="uk-now">C</div>
+            <div class="ckeys" id="uk-keys"></div>
+            <div class="row"><button class="btn hot" id="uk-loop" type="button">Play C, G, Am, F with an island strum</button></div>
+          </div>
+        </div>
+        <p class="small" style="margin:12px 0 0">Every sound here is synthesised as you click, with a plucked-string algorithm, like the app's own synth. No recordings.</p>
+      </div>
+    </article>
+
+    <!-- SRU -->
+    <article class="feat" id="sru">
+      <div>
+        <div class="meta">Full-stack web · team of two · live</div>
+        <h3>srualumni.in: a live alumni network for SR University</h3>
+        <p>As one of two core developers, I co-built the university's alumni portal: profiles, jobs, events, a social feed, connections and direct messages, with an admin panel for the alumni office.</p>
+        <ul class="did">
+          <li><b>20+ modules across 226 routes</b> in Laravel 12, PHP and MySQL, with Tailwind CSS and Alpine.js.</li>
+          <li>Admin work had to be handed out safely, so we co-designed a <b>10-level role hierarchy</b>: admins manage only roles below their own and grant only permissions they hold, with a full audit trail.</li>
+          <li>Co-built <b>Razorpay</b> sponsorship payments with signed webhooks and protection against paying twice, tested with PestPHP.</li>
+        </ul>
+        <ul class="tags"><li>Laravel 12</li><li>PHP</li><li>MySQL</li><li>Tailwind CSS</li><li>Alpine.js</li><li>Razorpay</li></ul>
+        <div class="row"><a class="btn hot" href="https://srualumni.in">Visit srualumni.in</a></div>
+      </div>
+      <div class="demo" aria-label="Role hierarchy demo">
+        <div class="cap"><b>Try to break the role rules</b><span>example roles</span></div>
+        <div class="small" style="margin-bottom:6px">Sign in as level</div>
+        <div class="lvl" id="rb-lvl"></div>
+        <div class="rb">
+          <ul class="ladder" id="rb-ladder"></ul>
+          <div>
+            <div class="small" id="rb-tlabel">Pick a role on the left to edit it</div>
+            <div class="perm" id="rb-perm"></div>
+            <div class="toast" id="rb-toast" aria-live="polite">A0 is the top. Try editing a role above you, or granting a permission you don't have.</div>
+            <ul class="audit" id="rb-audit" aria-label="Audit trail"></ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Yap -->
+    <article class="feat" id="yap">
+      <div>
+        <div class="meta">Personal RAG · product · live</div>
+        <h3>Yap: a journal that answers in your own words</h3>
+        <p>Most journaling apps just store entries. Yap reflects your own patterns back to you. Built for the Girls Who Yap Fellowship 2.0 application.</p>
+        <ul class="did">
+          <li><b>Ask</b> things like "What do I usually do when I'm overwhelmed?" and get an answer grounded only in your past entries.</li>
+          <li>Type, record or upload a PDF; everything goes through one pipeline: extract, chunk, embed, store, in Postgres with <b>pgvector</b>.</li>
+          <li><b>Wrapped</b>: a Spotify-Wrapped-style recap of your week or month, with top themes, a mood arc and a "personality this month" line.</li>
+          <li>Every query is scoped to the signed-in user, so one account can never read another's entries.</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>Streamlit</li><li>pgvector</li><li>Groq Llama-3.1</li><li>Docker</li><li>Hugging Face Spaces</li></ul>
+        <div class="row">
+          <a class="btn hot" href="https://shireenaqeel-yap.hf.space">Open Yap</a>
+          <a class="btn" href="https://github.com/shireenaqeel/yap">Code</a>
+        </div>
+      </div>
+      <div class="demo" aria-label="Yap Wrapped demo">
+        <div class="cap"><b>A Wrapped recap</b><span>sample month, made-up entries</span></div>
+        <div class="deck" id="yap-deck" tabindex="0" aria-label="Wrapped cards, scroll sideways">
+          <div class="card c1"><div class="k">Your November in yaps</div><div class="v">23 entries,<br>9 of them after midnight</div><p>Your longest one was a Vent. It was about a group project.</p></div>
+          <div class="card c2"><div class="k">Top themes</div><div class="v">Interviews, sleep, your sister</div><p>"Interviews" showed up in 11 entries, up from 4 in October.</p></div>
+          <div class="card c3"><div class="k">Mood arc</div><svg viewBox="0 0 300 110" style="width:100%;height:auto;margin:10px 0" aria-label="Mood line that dips mid-month and climbs at the end"><path d="M0 60 C30 50 50 40 75 52 S120 92 150 86 S200 60 225 46 S270 22 300 18" fill="none" stroke="#03202f" stroke-width="5" stroke-linecap="round"/><g font-size="13" fill="#03202f" font-family="Inter,sans-serif"><text x="0" y="106">1 Nov</text><text x="258" y="106">30 Nov</text></g></svg><p>A dip in week two, then your best week of the year.</p></div>
+          <div class="card c4"><div class="k">Your personality this month</div><div class="v">The Quiet Planner</div><p>You wrote lists when things got loud, and you kept your promise to sleep before 1.</p></div>
+        </div>
+        <div class="deckbar"><button class="sq" id="yap-prev" type="button" aria-label="Previous card">‹</button><div class="dots" id="yap-dots"><i class="on"></i><i></i><i></i><i></i></div><button class="sq" id="yap-next" type="button" aria-label="Next card">›</button></div>
+      </div>
+    </article>
+
+    <!-- Oops -->
+    <article class="feat" id="oops">
+      <div>
+        <div class="meta">Product design · mobile app</div>
+        <h3>Oops Money: a money app with a 24-hour cool-off jail</h3>
+        <p>An expense tracker for young women to log spending, set budgets and save, in a judgment-free, slightly sassy Hinglish voice.</p>
+        <ul class="did">
+          <li>Impulse buys go to <b>jail for 24 hours</b> before you're allowed to feel good about them.</li>
+          <li>Mood-based spending insights, quick-add, and a <b>Monthly Wrapped</b> that an optional AI coach writes up in Hinglish.</li>
+          <li>Kept a feature diary of every decision, from idea to how to test it on a phone.</li>
+        </ul>
+        <ul class="tags"><li>TypeScript</li><li>Expo</li><li>Gemini API</li><li>Product design</li></ul>
+        <div class="row"><a class="btn" href="https://github.com/shireenaqeel/oops-money">Code</a></div>
+      </div>
+      <div class="demo" aria-label="Cool-off jail demo">
+        <div class="cap"><b>Send something to jail</b><span>saved only in your browser</span></div>
+        <div class="phone"><div class="screen">
+          <div class="top"><h4>Cool-off jail</h4><span class="saved" id="oo-saved">Saved ₹0</span></div>
+          <div class="paisa" id="oo-paisa">Thoda ruk ja. If you still want it tomorrow, buy it guilt-free.</div>
+          <form id="oo-form"><input id="oo-item" placeholder="What do you want?" required maxlength="40" aria-label="Item"><input id="oo-price" type="number" inputmode="numeric" min="1" max="9999999" placeholder="₹" required aria-label="Price in rupees"><button type="submit">Send to jail for 24h</button></form>
+          <ul class="jail" id="oo-jail"></ul>
+        </div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="more" style="background:var(--deep)">
+  <div class="wrap">
+    <h2>Nine more, from research to first programs</h2>
+    <p class="lede">Not everything fits on a one-page resume. Here is the rest, including the honest misses.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band skills" id="skills" style="background:var(--bg)">
+  <div class="wrap">
+    <h2>Skills, each with the work that proves it</h2>
+    <p class="lede">Pick a skill to see where I used it. The number is how many projects or roles use it.</p>
+    <div class="sk" id="sk" role="group" aria-label="Skills"></div>
+    <div class="proof" id="proof" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="journey" style="background:var(--deep)">
+  <div class="wrap">
+    <h2>From Srinagar to shipping software</h2>
+    <p class="lede">School and university in Kashmir, research at IIT Jammu, ML work for clients, then a live web platform in Telangana. Now freelancing.</p>
+    <div class="axis" aria-hidden="true"><span></span><div class="yrs" id="yrs"></div></div>
+    <div id="jr"></div>
+  </div>
+</section>
+
+<section class="band paper" id="paper">
+  <div class="wrap">
+    <div>
+      <div class="small" style="color:#5a5338;margin-bottom:12px">Publication · IEEE CISCT 2026, Dehradun</div>
+      <h2>A Retrieval-Augmented Chatbot System for Domain-Specific Question Answering</h2>
+      <p class="who">I. Rasool, <b>S. A. Ansari</b>, A. U. D. Wani, N. Sindhu. 2026 5th International Conference on Innovative Sustainable Computational Technologies (CISCT), IEEE. I am a co-author, second of four.</p>
+      <div class="row" style="margin-top:20px"><a class="btn" href="https://doi.org/10.1109/CISCT69589.2026.11727013">Read on IEEE</a><span class="small" style="color:#5a5338">DOI 10.1109/CISCT69589.2026.11727013</span></div>
+    </div>
+    <div class="flow" aria-label="How the system answers">
+      <div>A page is scraped and chunked</div>
+      <div>Chunks become vectors in FAISS</div>
+      <div>The question pulls the closest chunks</div>
+      <div>Llama-3.1 answers from them only</div>
+      <div>Six metrics score the answer</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg)">
+  <div class="wrap">
+    <h2>Certifications</h2>
+    <ul class="certs" id="certs"></ul>
+  </div>
+</section>
+
+<section class="band hire" id="hire">
+  <div class="wrap">
+    <h2>Need a Python or AI piece built? I take freelance and contract work.</h2>
+    <p class="lede">I work remotely from Hyderabad, India. I build it, deploy it, and tell you plainly what works and what doesn't.</p>
+    <div class="offers">
+      <div><h3>Chatbots that answer from your own documents</h3><p>RAG over your PDFs, help pages or website, with automatic checks that answers stay grounded in the source.</p><small>Proof: the IEEE paper and Yap</small></div>
+      <div><h3>ML models with honest evaluation</h3><p>Classification, scoring or forecasting, tested on data the model never saw, with a clear write-up of what it can and can't do.</p><small>Proof: PitchSense and the fashion forecast</small></div>
+      <div><h3>Data apps and dashboards</h3><p>Streamlit apps your team opens in a browser: upload data, explore it, see the model's output. Deployed and handed over.</p><small>Proof: four Streamlit and Hugging Face apps, live</small></div>
+    </div>
+    <div class="contact">
+      <code id="mail">shireenaqeel744@gmail.com</code>
+      <button class="btn" id="copyMail" type="button">Copy email</button>
+      <a class="btn lite" href="mailto:shireenaqeel744@gmail.com">Email me</a>
+      <a class="btn lite" href="https://www.linkedin.com/in/shireen-ansari/">LinkedIn</a>
+      <a class="btn lite" href="https://github.com/shireenaqeel">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap"><span>© 2026 Shireen Ansari · Hyderabad, India</span><span>Press <b>`</b> anywhere for the terminal</span></div>
+</footer>
+
+<div id="term" hidden role="dialog" aria-label="Terminal">
+  <div class="bar"><span>shireen@portfolio: ~</span><button type="button" id="termClose" aria-label="Close terminal">×</button></div>
+  <div id="tout" aria-live="polite"></div>
+  <form id="tform"><span>$</span><input id="tin" autocomplete="off" spellcheck="false" aria-label="Command"></form>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------------- hero night scene ---------------- */
+const cv=$('#sky'), cx=cv.getContext('2d'), tip=$('#startip');
+const PS=[
+  {n:'PitchSense',d:'xG model + football game',id:'pitchsense',x:.66,y:.12},
+  {n:'Web Q&A (IEEE)',d:'RAG with evaluation',id:'rag',x:.78,y:.22},
+  {n:'Ukoala',d:'ukulele app that listens',id:'ukoala',x:.9,y:.13},
+  {n:'srualumni.in',d:'live alumni network',id:'sru',x:.84,y:.36},
+  {n:'Yap',d:'AI journal',id:'yap',x:.7,y:.33},
+  {n:'Oops Money',d:'24-hour cool-off jail',id:'oops',x:.58,y:.27}
+];
+let W=0,H=0,stars=[],ridges=[],mx=0,my=0,tx=0,ty=0,hov=-1,running=true,last=0;
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function ridge(seed,base,amp,rough){const r=rnd(seed),pts=[],n=90,ph=[r()*6,r()*6,r()*6,r()*6];for(let i=0;i<=n;i++){const u=i/n;let y=Math.sin(u*3.1+ph[0])*.5+Math.sin(u*7.3+ph[1])*.28+Math.sin(u*15.7+ph[2])*.14*rough+Math.sin(u*31+ph[3])*.06*rough;pts.push(base-amp*(y+.9)/1.9)}return pts}
+function size(){
+  const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
+  const r=rnd(7);stars=Array.from({length:Math.round(W*H/2400)},()=>({x:r()*W,y:r()*H*.62,s:r()*1.3+.25,p:r()*6.28,v:.6+r()*1.6}));
+  const hz=H*.7;
+  ridges=[
+    {pts:ridge(3,hz-H*.1,H*.26,1),c1:'#3a5d6b',c2:'#22404b',snow:true,par:6},
+    {pts:ridge(11,hz-H*.05,H*.17,1),c1:'#1f3c47',c2:'#152d36',snow:false,par:12},
+    {pts:ridge(29,hz+2,H*.07,.6),c1:'#10252c',c2:'#0c1e24',snow:false,par:20,trees:true}
+  ];
+}
+function ridgePath(rd,off,flipY){
+  const pts=rd.pts,n=pts.length-1,w=W+80;cx.beginPath();
+  for(let i=0;i<=n;i++){const x=-40+off+w*i/n,y=flipY!=null?2*flipY-pts[i]:pts[i];i?cx.lineTo(x,y):cx.moveTo(x,y)}
+}
+function draw(t){
+  const hz=H*.7;
+  tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
+  const g=cx.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#08141b');g.addColorStop(.6,'#12303b');g.addColorStop(1,'#2a5260');
+  cx.fillStyle=g;cx.fillRect(0,0,W,hz+1);
+  // moon
+  const mX=W*.48+tx*3,mY=H*.2+ty*2,mR=Math.max(22,Math.min(W,H)*.045);
+  const halo=cx.createRadialGradient(mX,mY,mR*.8,mX,mY,mR*5);halo.addColorStop(0,'rgba(246,236,201,.28)');halo.addColorStop(1,'rgba(246,236,201,0)');
+  cx.fillStyle=halo;cx.fillRect(mX-mR*5,mY-mR*5,mR*10,mR*10);
+  cx.fillStyle='#f6ecc9';cx.beginPath();cx.arc(mX,mY,mR,0,7);cx.fill();
+  cx.fillStyle='rgba(205,190,150,.35)';cx.beginPath();cx.arc(mX-mR*.3,mY-mR*.15,mR*.22,0,7);cx.arc(mX+mR*.35,mY+mR*.3,mR*.15,0,7);cx.fill();
+  // stars
+  for(const s of stars){const a=.35+.45*Math.sin(t*.001*s.v+s.p);cx.fillStyle=`rgba(255,250,235,${a.toFixed(3)})`;cx.fillRect(s.x+tx*1.5,s.y+ty,s.s,s.s)}
+  // constellation
+  const sy=p=>W<700?(.03+p.y*.28)*H:p.y*H;
+  const pp=PS.map(p=>({x:p.x*W+tx*2,y:sy(p)+ty*1.5}));
+  cx.strokeStyle='rgba(255,177,153,.22)';cx.lineWidth=1;cx.beginPath();[0,5,4,1,2].forEach((k,i)=>{i?cx.lineTo(pp[k].x,pp[k].y):cx.moveTo(pp[k].x,pp[k].y)});cx.moveTo(pp[1].x,pp[1].y);cx.lineTo(pp[3].x,pp[3].y);cx.stroke();
+  pp.forEach((p,i)=>{const on=i===hov,pulse=1+.15*Math.sin(t*.003+i),R=(on?9:6)*pulse;
+    const gl=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,R*4);gl.addColorStop(0,on?'rgba(255,90,54,.6)':'rgba(255,214,190,.45)');gl.addColorStop(1,'rgba(255,214,190,0)');cx.fillStyle=gl;cx.fillRect(p.x-R*4,p.y-R*4,R*8,R*8);
+    cx.fillStyle=on?'#ff5a36':'#fff6ea';cx.beginPath();cx.moveTo(p.x,p.y-R*1.8);cx.quadraticCurveTo(p.x,p.y,p.x+R*1.8,p.y);cx.quadraticCurveTo(p.x,p.y,p.x,p.y+R*1.8);cx.quadraticCurveTo(p.x,p.y,p.x-R*1.8,p.y);cx.quadraticCurveTo(p.x,p.y,p.x,p.y-R*1.8);cx.fill();
+    if(W>620){cx.font='500 13px Inter,sans-serif';cx.fillStyle=on?'#fff':'rgba(230,240,238,.7)';cx.fillText(PS[i].n,p.x+12,p.y+4)}
+  });
+  // mountains
+  ridges.forEach((rd,k)=>{const off=tx*rd.par;ridgePath(rd,off);cx.lineTo(W+40,hz+2);cx.lineTo(-40,hz+2);cx.closePath();
+    const top=Math.min(...rd.pts);const mg=cx.createLinearGradient(0,top,0,hz);mg.addColorStop(0,rd.c1);mg.addColorStop(1,rd.c2);cx.fillStyle=mg;cx.fill();
+    if(rd.snow){cx.save();cx.clip();const sg=cx.createLinearGradient(0,top,0,top+H*.12);sg.addColorStop(0,'rgba(228,238,240,.92)');sg.addColorStop(1,'rgba(228,238,240,0)');cx.fillStyle=sg;cx.fillRect(0,top,W,H*.12);
+      cx.restore()}
+    if(rd.trees){cx.fillStyle='#0a181e';const n=rd.pts.length-1;for(let i=3;i<n;i+=7){const x=-40+off+(W+80)*i/n,y=rd.pts[i],s=10+((i*37)%9);cx.fillRect(x-1.5,y-s*.6,3,s*.6);cx.beginPath();cx.arc(x,y-s*.9,s*.55,0,7);cx.arc(x-s*.4,y-s*.65,s*.42,0,7);cx.arc(x+s*.42,y-s*.62,s*.4,0,7);cx.fill()}}
+  });
+  // lake
+  const lg=cx.createLinearGradient(0,hz,0,H);lg.addColorStop(0,'#1d3f4a');lg.addColorStop(1,'#06121700');
+  cx.fillStyle='#071318';cx.fillRect(0,hz,W,H-hz);cx.fillStyle=lg;cx.fillRect(0,hz,W,H-hz);
+  cx.save();cx.globalAlpha=.22;ridges.slice(0,2).forEach(rd=>{ridgePath(rd,tx*rd.par,hz);cx.lineTo(W+40,hz);cx.lineTo(-40,hz);cx.closePath();cx.fillStyle=rd.c2;cx.fill()});cx.restore();
+  // moon path
+  for(let i=0;i<18;i++){const y=hz+8+i*(H-hz)/20,w=(mR*1.6)*(1-i/22)*(.6+.4*Math.sin(t*.002+i*1.7));cx.fillStyle=`rgba(246,236,201,${(.35-i*.016).toFixed(3)})`;cx.fillRect(mX-w/2+Math.sin(t*.0015+i)*4,y,w,1.6)}
+  // ripples
+  cx.strokeStyle='rgba(160,200,205,.08)';cx.lineWidth=1;for(let i=0;i<10;i++){const y=hz+14+i*(H-hz)/10.5,x=((t*.012*(1+i%3))+i*173)%(W+300)-150;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+60+i*8,y);cx.stroke()}
+  // shikara
+  const per=70000,u=(((t+per*.4)%per)/per),bx=-120+u*(W+240),by=hz+(H-hz)*.42,sc=Math.max(.7,Math.min(1.3,W/900));
+  cx.save();cx.translate(bx,by+Math.sin(t*.002)*1.5);cx.scale(sc,sc);
+  const lan=cx.createRadialGradient(24,-24,0,24,-24,46);lan.addColorStop(0,'rgba(255,140,80,.55)');lan.addColorStop(1,'rgba(255,140,80,0)');cx.fillStyle=lan;cx.fillRect(-22,-70,92,92);
+  cx.fillStyle='rgba(255,140,80,.25)';cx.fillRect(21,8,6,40);
+  cx.fillStyle='#03080b';cx.beginPath();cx.moveTo(-70,-12);cx.quadraticCurveTo(-60,4,0,6);cx.quadraticCurveTo(60,4,74,-14);cx.lineTo(66,-6);cx.quadraticCurveTo(0,-2,-62,-6);cx.closePath();cx.fill();
+  cx.fillRect(-28,-30,48,24);cx.beginPath();cx.moveTo(-32,-30);cx.quadraticCurveTo(-4,-40,24,-30);cx.fill();
+  cx.fillStyle='#ff9a5c';cx.fillRect(-22,-26,8,10);cx.fillRect(-8,-26,8,10);cx.fillRect(6,-26,8,10);
+  cx.fillStyle='#03080b';cx.beginPath();cx.arc(-52,-26,4,0,7);cx.fill();cx.fillRect(-55,-23,6,14);cx.strokeStyle='#03080b';cx.lineWidth=2;cx.beginPath();cx.moveTo(-44,-34);cx.lineTo(-66,10);cx.stroke();
+  cx.fillStyle='#ffd2a8';cx.beginPath();cx.arc(24,-24,3.2,0,7);cx.fill();
+  cx.restore();
+  cx.fillStyle='rgba(3,8,11,.35)';cx.fillRect(bx-60*sc,by+8,130*sc,3);
+}
+function loop(t){if(!running)return;draw(t);requestAnimationFrame(loop)}
+size();
+if(reduce){draw(20000)}else{requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{size();if(reduce)draw(20000)});ro.observe(cv);
+const heroObs=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!running&&!reduce){running=true;requestAnimationFrame(loop)}else if(!v)running=false});heroObs.observe(cv);
+function nearest(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=-1,bd=30;PS.forEach((p,i)=>{const d=Math.hypot(p.x*W+tx*2-x,(W<700?(.03+p.y*.28)*H:p.y*H)+ty*1.5-y);if(d<bd){bd=d;best=i}});return{best,x,y}}
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=((e.clientX-r.left)/W-.5)*-2;my=((e.clientY-r.top)/H-.5)*-2;const n=nearest(e);hov=n.best;cv.style.cursor=hov>=0?'pointer':'default';
+  if(hov>=0){const p=PS[hov];tip.innerHTML=`<b>${esc(p.n)}</b>${esc(p.d)}`;tip.style.left=(p.x*W)+'px';tip.style.top=((W<700?(.03+p.y*.28)*H:p.y*H))+'px';tip.style.opacity=1}else tip.style.opacity=0;if(reduce)draw(20000)});
+cv.addEventListener('pointerleave',()=>{hov=-1;tip.style.opacity=0});
+cv.addEventListener('click',e=>{const n=nearest(e);if(n.best>=0)document.getElementById(PS[n.best].id).scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+/* ---------------- PitchSense toy ---------------- */
+const BANDS=[['Speculative',0,'about 1 in 30 go in'],['Half chance',.05,'most miss, about 1 in 12'],['Good chance',.12,'a real opening, roughly 1 in 5'],['Big chance',.25,'should test the keeper, about 1 in 3'],['Sitter',.5,'you would expect a goal']];
+const bandOf=x=>{let b=0;BANDS.forEach((d,i)=>{if(x>=d[1])b=i});return b};
+function xgAt(px,py){const X=px/10,Y=Math.max(.3,py/10),dx=X-34,dist=Math.hypot(dx,Y);const a1=[30.34-X,-Y],a2=[37.66-X,-Y];const ang=Math.acos((a1[0]*a2[0]+a1[1]*a2[1])/(Math.hypot(...a1)*Math.hypot(...a2)));const z=-.6-.13*dist+1.4*ang;return{xg:1/(1+Math.exp(-z)),dist,ang}}
+const svg=$('#pitch'),tri=$('#tri'),shot=$('#shot'),bandsEl=$('#ps-bands');
+bandsEl.innerHTML=BANDS.map((b,i)=>`<button type="button" data-b="${i}" disabled>${b[0]}</button>`).join('');
+let game=null;
+function place(px,py,reveal){shot.setAttribute('transform',`translate(${px} ${py})`);shot.setAttribute('visibility','visible');
+  if(reveal){tri.setAttribute('points',`${px},${py} 303.4,0 376.6,0`)}else tri.setAttribute('points','');}
+function show(r){$('#ps-xg').textContent=Math.round(r.xg*100)+'%';const b=BANDS[bandOf(r.xg)];$('#ps-band').textContent=b[0];$('#ps-why').textContent=`${r.dist.toFixed(1)} m out, ${Math.round(r.ang*180/Math.PI)}° of goal to aim at. ${b[2][0].toUpperCase()+b[2].slice(1)}.`}
+svg.addEventListener('click',e=>{if(game)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());const x=Math.min(676,Math.max(4,p.x)),y=Math.min(372,Math.max(3,p.y));place(x,y,true);show(xgAt(x,y))});
+function newShot(){const r=Math.random,y=30+290*r()**1.7,spread=80+y*.7,x=Math.min(660,Math.max(20,340+(r()*2-1)*spread));game.cur={x,y,res:xgAt(x,y)};place(x,y,false);
+  $('#ps-xg').textContent='?';$('#ps-band').textContent=`Shot ${game.n+1} of 5: your call`;$('#ps-why').textContent='Pick the band you think it belongs in.';
+  $$('#ps-bands button').forEach(b=>{b.disabled=false;b.className=''});$('#ps-play').textContent='Calling…';$('#ps-play').disabled=true}
+bandsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!game||!game.cur)return;const mine=+b.dataset.b,res=game.cur.res,mod=bandOf(res.xg),pts=mine===mod?100:Math.abs(mine-mod)===1?50:0;
+  game.score+=pts;game.n++;place(game.cur.x,game.cur.y,true);show(res);b.classList.add('mine');bandsEl.children[mod].classList.add('model');$$('#ps-bands button').forEach(x=>x.disabled=true);
+  $('#ps-mode').textContent=`Game: ${game.score} pts`;$('#ps-msg').textContent=`You said ${BANDS[mine][0]}, the model said ${BANDS[mod][0]}: +${pts}.`;game.cur=null;
+  const pl=$('#ps-play');pl.disabled=false;
+  if(game.n>=5){const s=game.score;pl.textContent='Play again';$('#ps-msg').textContent+=` Final score ${s} of 500. ${s>=400?'Scout material.':s>=250?'Decent eye.':'The model wins this one.'}`;game=null}
+  else pl.textContent='Next shot'
+});
+
+$('#ps-play').addEventListener('click',()=>{if(game&&game.n<5&&!game.cur){newShot();return}game={n:0,score:0,cur:null};$('#ps-mode').textContent='Game: 0 pts';$('#ps-msg').textContent='Same scoring as the real game: the model’s band is 100, a neighbouring band is 50.';newShot()});
+place(340,140,true);show(xgAt(340,140));
+
+/* ---------------- RAG toy ---------------- */
+const DOC=[
+ 'Web Q&A takes the address of any web page, downloads it and pulls out the readable text with requests and BeautifulSoup.',
+ 'The text is split into chunks, and each chunk is turned into a vector with the all-MiniLM-L6-v2 sentence-transformer embedding model.',
+ 'The chunk vectors go into a FAISS index. A question is embedded the same way, and FAISS search returns the closest chunks.',
+ 'The question and the retrieved chunks are sent to the Llama-3.1-8B language model running on Groq, which writes the answer using only that context.',
+ 'Every answer is checked automatically: groundedness against the retrieved text, readability with the Flesch-Kincaid grade, and toxicity with Detoxify.',
+ 'Given a reference answer, the app also scores BLEU, ROUGE-1, ROUGE-2, ROUGE-L and semantic similarity, and draws the scores as bar and radar charts.',
+ 'The work was published as a co-authored paper at the IEEE CISCT 2026 conference in Dehradun: A Retrieval-Augmented Chatbot System for Domain-Specific Question Answering.',
+ 'The interface is built with Streamlit and deployed on Streamlit Community Cloud, so anyone can try it in a browser.'
+];
+const STOP=new Set('a an the and or of to in on is are was were be by for with it its this that what which who how does do did i you your from as at into using only any same so can also given each every there their them about'.split(' '));
+const tok=s=>(s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!STOP.has(w)).map(w=>w.length>4&&w.endsWith('s')?w.slice(0,-1):w);
+const docs=DOC.map(tok),df={};docs.forEach(d=>new Set(d).forEach(w=>df[w]=(df[w]||0)+1));
+const idf=w=>Math.log((DOC.length+1)/((df[w]||0)+1))+1;
+const vec=ws=>{const v={};ws.forEach(w=>v[w]=(v[w]||0)+1);for(const w in v)v[w]*=idf(w);return v};
+const dv=docs.map(vec),nrm=v=>Math.sqrt(Object.values(v).reduce((a,b)=>a+b*b,0))||1;
+const cos=(a,b)=>{let s=0;for(const w in a)if(b[w])s+=a[w]*b[w];return s/(nrm(a)*nrm(b))};
+const QS=['Which language model writes the answers?','How are answers checked?','What does FAISS do here?','Where was it published?'];
+$('#rag-chips').innerHTML=QS.map(q=>`<button type="button">${esc(q)}</button>`).join('');
+let ragTimer=[];
+function ask(q){q=q.trim();if(!q)return;ragTimer.forEach(clearTimeout);ragTimer=[];
+  const steps=$$('#rag-steps span');steps.forEach(s=>s.classList.remove('on'));
+  const qv=vec(tok(q)),ranked=dv.map((v,i)=>({i,s:cos(qv,v)})).sort((a,b)=>b.s-a.s).slice(0,3);
+  const top=ranked[0].s||1,out=$('#rag-out');
+  const render=()=>{if(!ranked[0].s){out.innerHTML='<div class="hit">No chunk shares a word with that question. This is where real embeddings beat word matching: MiniLM would still find chunks with the same meaning.</div>';return}
+    out.innerHTML=ranked.filter(r=>r.s>0).map(r=>`<div class="hit"><div class="sc">chunk ${r.i+1} · similarity ${r.s.toFixed(2)} <i style="width:${Math.round(r.s/top*120)}px"></i></div>${esc(DOC[r.i])}</div>`).join('')+
+    `<div class="prompt">System: answer the question using only the context. If the context does not contain the answer, say so.\n\nContext:\n${ranked.filter(r=>r.s>0).map((r,k)=>`[${k+1}] ${esc(DOC[r.i])}`).join('\n')}\n\nQuestion: ${esc(q)}\n\n→ sent to Llama-3.1-8B on Groq, then scored on 6 metrics</div>`};
+  if(reduce){steps.forEach(s=>s.classList.add('on'));render();return}
+  out.innerHTML='<div class="small">Working…</div>';steps.forEach((s,k)=>ragTimer.push(setTimeout(()=>{s.classList.add('on');if(k===3)render()},180*k)));
+}
+$('#rag-form').addEventListener('submit',e=>{e.preventDefault();ask($('#rag-q').value)});
+$('#rag-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#rag-q').value=b.textContent;ask(b.textContent)});
+$('#rag-q').value=QS[0];ask(QS[0]);
+
+/* ---------------- Ukulele ---------------- */
+const SX=[40,80,120,160],OPEN=[392,261.63,329.63,440];
+const CH={C:[0,0,0,3],Am:[2,0,0,0],F:[2,0,1,0],G:[0,2,3,2],Em:[0,4,3,2],D:[2,2,2,0]},NAMES=Object.keys(CH);
+$('#strs').innerHTML=SX.map((x,i)=>`<line class="s" x1="${x}" x2="${x}" y1="30" y2="254" stroke-width="${2.6-i*.35}"/>`).join('');
+$('#uk-keys').innerHTML=NAMES.map((n,i)=>`<button type="button" data-c="${n}">${n}<small>${i+1}</small></button>`).join('');
+function shape(n){$('#uk-now').textContent=n;$('#dots').innerHTML=CH[n].map((f,i)=>f?`<circle cx="${SX[i]}" cy="${30+(f-.5)*56}" r="13" fill="#ff5a36"/><text x="${SX[i]}" y="${30+(f-.5)*56+5}" text-anchor="middle" font-size="13" font-family="Inter,sans-serif" fill="#1a0904">${f}</text>`:`<circle cx="${SX[i]}" cy="12" r="0"/>`).join('');
+  $$('#uk-keys button').forEach(b=>b.classList.toggle('on',b.dataset.c===n))}
+let ac=null,master=null;const bufs={};
+function audio(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();master=ac.createDynamicsCompressor();const g=ac.createGain();g.gain.value=.8;master.connect(g);g.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+function pluckBuf(f){const k=f.toFixed(1);if(bufs[k])return bufs[k];const sr=ac.sampleRate,len=Math.floor(sr*1.4),N=Math.round(sr/f),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0);
+  let prev=0;for(let i=0;i<N;i++){const n=Math.random()*2-1;prev=prev*.5+n*.5;d[i]=prev}
+  for(let i=N;i<len;i++)d[i]=.994*.5*(d[i-N]+d[i-N+1<i?i-N+1:i-N]);
+  for(let i=0;i<len;i++){d[i]*=.35;if(i>len-2000)d[i]*=(len-i)/2000}
+  return bufs[k]=b}
+function strum(n,when,up,dest){const a=audio();if(!a)return;const fr=CH[n].map((f,i)=>OPEN[i]*2**(f/12));const order=up?[3,2,1,0]:[0,1,2,3];
+  order.forEach((s,k)=>{const src=a.createBufferSource();src.buffer=pluckBuf(fr[s]);const g=a.createGain();g.gain.value=up?.6:.8;src.connect(g);g.connect(dest||master);src.start(when+k*.016)})}
+function buzz(){$$('#strs line').forEach(l=>{l.classList.remove('buzz');void l.getBBox();l.classList.add('buzz')})}
+function playChord(n){shape(n);const a=audio();if(!a)return;strum(n,a.currentTime+.01,false);if(!reduce)buzz()}
+$('#uk-keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)playChord(b.dataset.c)});
+let loopOn=false,loopGain=null,loopTimers=[];
+function stopLoop(){loopOn=false;loopTimers.forEach(clearTimeout);loopTimers=[];if(loopGain){try{loopGain.gain.setValueAtTime(0,ac.currentTime);loopGain.disconnect()}catch(e){}loopGain=null}$('#uk-loop').textContent='Play C, G, Am, F with an island strum'}
+function runLoop(){const a=audio();if(!a)return;const beat=60/96,pat=[[0,0],[1,0],[1.5,1],[2.5,1],[3,0],[3.5,1]],seq=['C','G','Am','F'],t0=a.currentTime+.08;
+  seq.forEach((c,bar)=>{pat.forEach(([b,up])=>strum(c,t0+(bar*4+b)*beat,!!up,loopGain));loopTimers.push(setTimeout(()=>{if(loopOn){shape(c);if(!reduce)buzz()}},(bar*4*beat+.08)*1000))});
+  loopTimers.push(setTimeout(()=>{if(loopOn)runLoop()},(16*beat)*1000))}
+$('#uk-loop').addEventListener('click',()=>{if(loopOn){stopLoop();return}const a=audio();if(!a)return;loopOn=true;loopGain=a.createGain();loopGain.connect(master);$('#uk-loop').textContent='Stop';runLoop()});
+shape('C');
+
+/* ---------------- RBAC ---------------- */
+const ROLES=['Super admin','University admin','Alumni office head','Alumni office staff','Department coordinator','Events manager','Jobs moderator','Content editor','Chapter lead','Volunteer'];
+const PERMS=[['Edit roles',1],['View audit log',2],['View payments',2],['Export alumni',3],['Manage users',3],['Run events',5],['Approve jobs',6],['Post to feed',8]];
+let me=3,tgt=null;const extra={},audit=[];
+const holds=(lvl,p)=>{const k=PERMS[p][0];if(extra[lvl]&&k in extra[lvl])return extra[lvl][k];return lvl<=PERMS[p][1]};
+$('#rb-lvl').innerHTML=ROLES.map((r,i)=>`<button type="button" data-l="${i}" aria-pressed="${i===me}">A${i}</button>`).join('');
+function rbDraw(){
+  $$('#rb-lvl button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===me));
+  $('#rb-ladder').innerHTML=ROLES.map((r,i)=>{const cls=i===me?'me':i>me?'can':'lock',lab=i===me?'you':i>me?'can manage':'locked';return `<li><button type="button" data-t="${i}" class="${cls}${i===tgt?' tgt':''}"><b>A${i}</b><span>${r}</span><em>${lab}</em></button></li>`}).join('');
+  if(tgt==null){$('#rb-tlabel').textContent='Pick a role on the left to edit it';$('#rb-perm').innerHTML=''}
+  else{$('#rb-tlabel').textContent=`Permissions of A${tgt} ${ROLES[tgt]}: tap to grant or remove`;
+    $('#rb-perm').innerHTML=PERMS.map((p,i)=>`<button type="button" data-p="${i}" class="${holds(tgt,i)?'has':''} ${holds(me,i)?'':'no'}" aria-pressed="${holds(tgt,i)}">${p[0]}</button>`).join('')}
+  $('#rb-audit').innerHTML=audit.slice(-6).reverse().map(a=>`<li>${esc(a)}</li>`).join('')}
+function say(t,k){const el=$('#rb-toast');el.textContent=t;el.className='toast '+(k||'')}
+$('#rb-lvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;me=+b.dataset.l;tgt=null;say(`Signed in as A${me} ${ROLES[me]}.`);rbDraw()});
+$('#rb-ladder').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=+b.dataset.t;
+  if(t<=me){tgt=null;say(t===me?'Blocked: you cannot edit your own role. Someone above you has to.':`Blocked: A${t} is above you. You can only manage roles below your own level.`,'bad');audit.push(`DENY  A${me} tried to edit A${t}`)}
+  else{tgt=t;say(`Editing A${t}. Green means they have it.`,'')}rbDraw()});
+$('#rb-perm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||tgt==null)return;const p=+b.dataset.p,k=PERMS[p][0];
+  if(!holds(me,p)){say(`Blocked: you don't hold "${k}", so you can't grant it. Grant only what you have.`,'bad');audit.push(`DENY  A${me} tried to grant "${k}" to A${tgt}`)}
+  else{const now=!holds(tgt,p);(extra[tgt]=extra[tgt]||{})[k]=now;say(`${now?'Granted':'Removed'} "${k}" ${now?'to':'from'} A${tgt}. Logged.`,'good');audit.push(`OK    A${me} ${now?'granted':'removed'} "${k}" ${now?'to':'from'} A${tgt}`)}
+  rbDraw()});
+rbDraw();
+
+/* ---------------- Yap deck ---------------- */
+const deck=$('#yap-deck'),dots=$$('#yap-dots i');
+const cur=()=>Math.round(deck.scrollLeft/(deck.clientWidth+14));
+const go=i=>{const c=deck.children[Math.max(0,Math.min(3,i))];deck.scrollTo({left:c.offsetLeft-deck.offsetLeft,behavior:reduce?'auto':'smooth'})};
+deck.addEventListener('scroll',()=>{const i=cur();dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+$('#yap-prev').addEventListener('click',()=>go(cur()-1));$('#yap-next').addEventListener('click',()=>go(cur()+1));
+deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+
+/* ---------------- Oops jail ---------------- */
+const DAY=864e5;let jail=store.get('sa-jail',null),saved=store.get('sa-saved',0);
+if(!Array.isArray(jail))jail=[{id:1,item:'Platform sneakers',price:2499,at:Date.now()-3.2*36e5,sample:true}];
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const LINES=['Thoda ruk ja. If you still want it tomorrow, buy it guilt-free.','Cart mein daalna easy hai. Jail mein daalna smart.','Future you just said thank you.','Wish-list pe hai, wallet pe nahi. Good.'];
+function jDraw(){$('#oo-saved').textContent='Saved '+inr(saved);const now=Date.now();
+  $('#oo-jail').innerHTML=jail.map(j=>{const left=Math.max(0,j.at+DAY-now),h=Math.floor(left/36e5),m=Math.floor(left%36e5/6e4),s=Math.floor(left%6e4/1e3),done=!left;
+    return `<li><div class="t"><span>${esc(j.item)}${j.sample?' <small style="font-weight:400;color:#a3264f">(sample)</small>':''}</span><span>${inr(j.price)}</span></div><div class="clock">${done?'Time served. Still want it?':`Free in ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}</div><div class="acts"><button type="button" data-a="go" data-id="${j.id}">Let it go</button><button type="button" class="${done?'free':''}" data-a="buy" data-id="${j.id}">${done?'Buy it, guilt-free':'Buy anyway'}</button></div></li>`}).join('')||'<li style="text-align:center;color:#a3264f">Jail is empty. Wallet is happy.</li>'}
+function jSave(){store.set('sa-jail',jail);store.set('sa-saved',saved)}
+$('#oo-form').addEventListener('submit',e=>{e.preventDefault();const item=$('#oo-item').value.trim(),price=Math.abs(+$('#oo-price').value)||0;if(!item||!price)return;jail.unshift({id:Date.now(),item,price,at:Date.now()});$('#oo-item').value='';$('#oo-price').value='';$('#oo-paisa').textContent=LINES[jail.length%LINES.length];jSave();jDraw()});
+$('#oo-jail').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=+b.dataset.id,j=jail.find(x=>x.id===id);if(!j)return;
+  if(b.dataset.a==='go'){saved+=j.price;$('#oo-paisa').textContent=`${inr(j.price)} bach gaye. Proud of you.`}else{$('#oo-paisa').textContent=j.at+DAY<=Date.now()?'Waited a full day. Enjoy it, you earned it.':'Okay okay. Paisa is not judging. (Paisa is judging a little.)'}
+  jail=jail.filter(x=>x.id!==id);jSave();jDraw()});
+jDraw();setInterval(jDraw,1000);
+
+/* ---------------- More projects ---------------- */
+const MORE=[
+ {t:'Fashion Sales Analytics and Forecast',c:['data','ai'],st:'live',s:'Live app',p:['A Streamlit dashboard over about 1,500 real Indian ethnic-wear sales records (2021 to 2024): revenue by category, region, occasion and material, plus festive and wedding-season peaks.','The weekly XGBoost forecast never beat a naive baseline, because the series is tiny and very volatile. I tested weekly vs monthly and raw vs log targets, then said so in the app instead of hiding it.'],tags:['Python','Pandas','XGBoost','Streamlit'],l:[['Live app','https://fashionsalesforecastxgboost.streamlit.app/'],['Code','https://github.com/shireenaqeel/fashion-sales-forecast']]},
+ {t:'InkFind',c:['ai','web'],st:'wip',s:'MVP in progress',p:['AI tattoo discovery built for India: search for designs, generate new ones with FLUX through Replicate, then preview them on a photo of your own body by dragging, resizing and blending on a canvas.','Wrote the product plan and pitch deck before any code. Falls back to placeholder images with no API key, so it always runs.'],tags:['Python','FastAPI','HTMX','Replicate / FLUX'],l:[['Code','https://github.com/shireenaqeel/InkFind']]},
+ {t:'AI Islamic Translator',c:['ai'],st:'',s:'Code',p:['Arabic-to-Hindi translation of Quranic text. I fine-tuned Meta’s NLLB-200 (distilled, 600M) with LoRA adapters through PEFT, so only small low-rank matrices train instead of the whole model.','A Streamlit front end loads the base model plus the adapter.'],tags:['PyTorch','Transformers','PEFT / LoRA','Streamlit'],l:[['Code','https://github.com/shireenaqeel/AI-Islamic-Translator']]},
+ {t:'Cycle Engine',c:['mobile','ai'],st:'',s:'Code',p:['A period tracker for irregular cycles such as PCOS, instead of one that assumes 28 days. It predicts a window with a confidence level using Bayesian updating on your own history, all on the phone.','Cycles entered from memory count less than ones logged live. It saves every prediction and later scores itself, including when it was wrong. No account, no server. Not a diagnostic tool.'],tags:['TypeScript','Expo','SQLite','Bayesian stats'],l:[['Code','https://github.com/shireenaqeel/pcos-cycle-tracker']]},
+ {t:'Feedants: competition registration',c:['web','mobile'],st:'',s:'Take-home assignment',p:['A full-stack technical assignment: a competition screen where every value comes from the API. Users register, pay (mock mode), upload a submission and switch between English and Hindi.','Live seat counters and a countdown to the next deadline. The booking flow stays consistent when many people register at once.'],tags:['React Native','Node.js','Express','MongoDB','Docker'],l:[['Code','https://github.com/shireenaqeel/feedants-competition-details'],['Demo video','https://drive.google.com/file/d/1qSvXxC1tLQBG2Hgd7WFtL8oonP5Yx0r4/view?usp=sharing']]},
+ {t:'AUMÉRE',c:['ai'],st:'wip',s:'Research, early stage',p:['Machine learning for fragrance: how scents are composed and described, so a target scent can be analysed and approximated. "Woody" or "powdery" don’t map cleanly onto what is in the bottle.','Right now it is a literature review, a decision log and a tested, reproducible pipeline skeleton, before any model claims.'],tags:['Python','Research','Reproducible ML'],l:[['Code','https://github.com/shireenaqeel/AUMERE']]},
+ {t:'Countdown Timer',c:['play','web'],st:'',s:'Code',p:['A countdown timer themed on Howl’s Moving Castle, with its own artwork, background and sound when time is up.'],tags:['HTML','CSS','JavaScript'],l:[['Code','https://github.com/shireenaqeel/Countdown-Timer']]},
+ {t:'skillupwards tasks',c:['early','web'],st:'',s:'Practice',p:['A set of practice tasks: scraping a site with BeautifulSoup into pandas, recursive Fibonacci, a small web app with templates, and a REST API for books with FastAPI and Pydantic.'],tags:['Python','BeautifulSoup','FastAPI'],l:[['Code','https://github.com/shireenaqeel/skillupwards']]},
+ {t:'python-practice',c:['early','play'],st:'',s:'Where it started',p:['My first Python programs: a quiz, Mad Libs, rock-paper-scissors, a number guessing game, a betting game and a concession-ticket calculator.'],tags:['Python'],l:[['Code','https://github.com/shireenaqeel/python-practice']]}
+];
+const CATS=[['all','All'],['ai','AI and ML'],['data','Data'],['web','Web and full-stack'],['mobile','Mobile'],['play','Games and fun'],['early','Early days']];
+$('#filters').innerHTML=CATS.map(([k,v],i)=>`<button type="button" data-k="${k}" aria-pressed="${!i}">${v}</button>`).join('');
+$('#grid').innerHTML=MORE.map(m=>`<article class="proj" data-c="${m.c.join(' ')}"><div class="st ${m.st}">${m.s}</div><h3>${esc(m.t)}</h3>${m.p.map(x=>`<p>${esc(x)}</p>`).join('')}<ul class="tags">${m.tags.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row">${m.l.map(([a,h])=>`<a href="${h}">${a} →</a>`).join('')}</div></article>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#grid .proj').forEach(p=>p.hidden=k!=='all'&&!p.dataset.c.split(' ').includes(k))});
+
+/* ---------------- Skills ---------------- */
+const WHERE={rag:['Web Q&A (IEEE)','#rag'],ps:['PitchSense','#pitchsense'],uke:['Ukoala','#ukoala'],sru:['srualumni.in','#sru'],yap:['Yap','#yap'],oops:['Oops Money','#oops'],fash:['Fashion forecast','#more'],ink:['InkFind','#more'],tr:['AI Islamic Translator','#more'],cyc:['Cycle Engine','#more'],fa:['Feedants','#more'],aum:['AUMÉRE','#more'],sk:['skillupwards','#more'],aseef:['Aseef IT, ML Engineer','#journey'],iit:['IIT Jammu, research','#journey']};
+const SK=[
+ ['Python',['rag','ps','uke','yap','fash','ink','tr','aum','aseef','iit','sk']],
+ ['PyTorch',['aseef','tr']],['scikit-learn',['ps','uke','aseef']],['XGBoost',['ps','fash']],['Pandas',['ps','fash','sk']],
+ ['RAG and LLMs',['rag','yap','oops']],['FAISS and vector search',['rag','yap']],['Sentence-Transformers',['rag','yap']],['Fine-tuning and LoRA',['tr','aseef']],
+ ['Model evaluation',['rag','ps','fash','aseef']],['Audio and signal processing',['uke','iit']],['Streamlit',['rag','yap','fash','tr']],
+ ['FastAPI',['ink','sk']],['SQL: MySQL, Postgres, SQLite',['sru','yap','uke','cyc']],['MongoDB',['fa']],['Laravel and PHP',['sru']],['Node.js and Express',['fa']],
+ ['JavaScript and TypeScript',['sru','cyc','fa']],['Docker',['yap','uke','fa']],['Deployment',['rag','yap','fash','ps','sru']]
+];
+$('#sk').innerHTML=SK.map(([n,u],i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${esc(n)}<span>${u.length}</span></button>`).join('');
+function skShow(i){$$('#sk button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));$('#proof').innerHTML=SK[i][1].map(k=>`<a href="${WHERE[k][1]}">${esc(WHERE[k][0])}<small>uses ${esc(SK[i][0])}</small></a>`).join('')}
+$('#sk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)skShow(+b.dataset.i)});skShow(0);
+
+/* ---------------- Journey ---------------- */
+const Y0=2017,Y1=2027.2,pos=y=>((y-Y0)/(Y1-Y0)*100);
+$('#yrs').innerHTML=[2017,2019,2021,2023,2025,2027].map(y=>`<span>${y}</span>`).join('');
+const J=[
+ ['Freelance and contract work','Remote · from Dec 2026',2026.92,2027.2,'now',['Python, ML and RAG work for clients.']],
+ ['Web Developer, SR University','Alumni portal · Jan to Sep 2026',2026,2026.75,'web',['Co-built srualumni.in, one of two core developers. Role hierarchy, payments, 20+ modules.']],
+ ['Teaching Assistant, SR University','Jan to Sep 2026',2026,2026.75,'ed',['Tutorials in Data Structures, Python, DBMS and Data Analytics.']],
+ ['IEEE CISCT 2026 paper','Co-author, 2 of 4',2026.3,2026.42,'ml',['Retrieval-augmented chatbot for domain-specific question answering.']],
+ ['Machine Learning Engineer, Aseef IT Holding','Remote · May to Nov 2025',2025.33,2025.92,'ml',['Built a preprocessing and fine-tuning pipeline in PyTorch and scikit-learn on a 6,000+ entry client dataset that beat the existing baseline.','Built a benchmarking pipeline that compares 5+ model variants on the same metrics, so the team had one repeatable way to choose. Client work, so the code stays confidential.']],
+ ['Project and Research Development Intern, IIT Jammu','Jan to Feb 2025',2025,2025.16,'ml',['No dataset existed for the lab’s multi-speaker localization research, so I built a collection pipeline around a spherical microphone array: 120+ samples, 4 to 5 hours of audio.','Cleaned, normalised and extracted features from the multi-channel recordings.']],
+ ['B.Tech Computer Science, Central University of Kashmir','2021 to 2025 · CGPA 8.3 / 10',2021.6,2025.5,'ed',[]],
+ ['Class 12, Govt Girls Higher Secondary Institute, Soura','2019 to 2021 · 89%',2019.3,2021.3,'ed',[]],
+ ['Class 10, Radiant Public School, Srinagar','2017 to 2019 · 99.2%, 3rd in the J&K state ranking',2017.3,2019.3,'ed',[]]
+];
+$('#jr').innerHTML=J.map(([t,w,a,b,c,d])=>`<div class="jrow"><div><h4>${esc(t)}</h4><div class="w">${esc(w)}</div></div><div class="track" aria-hidden="true"><i class="${c}" style="left:${pos(a).toFixed(1)}%;width:${Math.max(1.6,pos(b)-pos(a)).toFixed(1)}%"></i></div>${d.length?`<div class="d">${d.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}</div>`).join('');
+
+/* ---------------- Certs ---------------- */
+const CERTS=[['Supervised Machine Learning: Regression and Classification','DeepLearning.AI · Jan 2026','5JXQU48VAFXG'],['Generative AI for Everyone','DeepLearning.AI · Nov 2025','J6I4ZTGW022E'],['Introduction to the Internet of Things and Embedded Systems','University of California, Irvine · Dec 2024','5QQ72XDKLDK9'],['Introduction to Cloud Computing','IBM · Nov 2024','89OHWLPRWZHE'],['OpenAI GPTs: Creating Your Own Custom AI Assistants','Vanderbilt University · Aug 2024','BF53FG1VBJ9V'],['Introduction to Generative AI','Google Cloud · Jul 2024','6FMP75AB8VL7']];
+$('#certs').innerHTML=CERTS.map(([n,w,id])=>`<li><a href="https://www.coursera.org/account/accomplishments/verify/${id}">${esc(n)}</a><span>${esc(w)}</span></li>`).join('');
+
+/* ---------------- Copy email ---------------- */
+$('#copyMail').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('shireenaqeel744@gmail.com');b.textContent='Copied'}catch(err){const r=document.createRange();r.selectNodeContents($('#mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}setTimeout(()=>b.textContent='Copy email',2200)});
+
+/* ---------------- Terminal ---------------- */
+const term=$('#term'),tout=$('#tout'),tin=$('#tin');let hist=[],hi=0,greeted=false;
+const pr=(s,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=s;tout.appendChild(d);tout.scrollTop=tout.scrollHeight};
+const IDS={pitchsense:'pitchsense',rag:'rag',ieee:'paper',paper:'paper',ukoala:'ukoala',uke:'ukoala',sru:'sru',alumni:'sru',yap:'yap',oops:'oops',money:'oops',more:'more',skills:'skills',journey:'journey',hire:'hire',contact:'hire'};
+const CMD={
+ help:()=>pr('commands:\n  whoami        who is this\n  projects      list everything\n  open <name>   jump to a project (pitchsense, rag, ukoala, sru, yap, oops)\n  skills        what I work with\n  experience    where I have worked\n  paper         the IEEE publication\n  hire          what I can build for you\n  contact       how to reach me\n  clear         clear the screen\n  exit          close this'),
+ whoami:()=>pr('Shireen Ansari. CS graduate from Kashmir, based in Hyderabad.\nI build Python, ML and RAG things and ship them live.\nCurrently: open to freelance and contract work.'),
+ projects:()=>pr(['pitchsense   xG model + football game        live','rag          RAG with evaluation, IEEE paper live','ukoala       ukulele teacher that listens','sru          srualumni.in, co-built           live','yap          AI journal with Wrapped          live','oops         money app with cool-off jail',...MORE.map(m=>m.t.toLowerCase().slice(0,12).padEnd(13)+m.s.toLowerCase())].join('\n')),
+ skills:()=>pr(SK.map(s=>s[0]).join(' · ')),
+ experience:()=>pr(J.slice(0,6).map(j=>`${j[0]}\n  ${j[1]}`).join('\n')),
+ paper:()=>pr('"A Retrieval-Augmented Chatbot System for Domain-Specific Question Answering"\nIEEE CISCT 2026 · co-author (2 of 4)\ndoi:10.1109/CISCT69589.2026.11727013'),
+ hire:()=>{pr('RAG chatbots over your documents · ML models with honest evaluation · Streamlit data apps.\nType "contact", or "open hire".','g')},
+ contact:()=>pr('email     shireenaqeel744@gmail.com\nlinkedin  linkedin.com/in/shireen-ansari\ngithub    github.com/shireenaqeel'),
+ clear:()=>{tout.textContent=''},
+ exit:()=>closeT(),
+ ls:()=>CMD.projects(),
+ sudo:a=>pr(a.join(' ')==='hire shireen'?'Permission granted. Scroll down, the email is waiting. ✓':'Nice try. Only A0 can sudo, and you are a visitor.','g')
+};
+function run(line){const [c,...a]=line.trim().split(/\s+/);pr('$ '+line,'c');if(!c)return;const k=c.toLowerCase();
+  if(k==='open'||k==='cd'){const id=IDS[(a[0]||'').toLowerCase()];if(id){pr('opening '+a[0]+'…','g');closeT();document.getElementById(id).scrollIntoView({behavior:reduce?'auto':'smooth'})}else pr('open what? try: open pitchsense');return}
+  if(CMD[k])CMD[k](a);else pr(`${c}: command not found. Type "help".`)}
+function openT(){term.hidden=false;if(!greeted){pr('Hi! You found the terminal. Type "help" to look around.','g');greeted=true}tin.focus()}
+function closeT(){term.hidden=true;$('#termOpen').focus({preventScroll:true})}
+$('#termOpen').addEventListener('click',()=>term.hidden?openT():closeT());$('#termClose').addEventListener('click',closeT);
+$('#tform').addEventListener('submit',e=>{e.preventDefault();const v=tin.value;tin.value='';if(v.trim()){hist.push(v);hi=hist.length}run(v)});
+tin.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&hi>0){hi--;tin.value=hist[hi];e.preventDefault()}else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);tin.value=hist[hi]||'';e.preventDefault()}else if(e.key==='Escape')closeT()});
+document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(e.key==='`'&&!typing){e.preventDefault();term.hidden?openT():closeT();return}
+  if(e.key==='Escape'&&!term.hidden){closeT();return}
+  if(!typing&&term.hidden&&/^[1-6]$/.test(e.key)){const r=$('#ukoala').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)playChord(NAMES[+e.key-1])}});
+}
+</script>
+</body>
+</html>
