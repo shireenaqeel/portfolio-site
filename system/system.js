@@ -209,6 +209,16 @@ if (mix) $('#shopgrid').addEventListener('click', e => {
 
 /* ---------- scenario dialog ---------- */
 const dlg = $('#dlg'), demoEls = {}; let curDemo = null, keepY = 0, opener = null;
+/* Freeze the page behind an open scenario. Pinning the body (not just hiding overflow) also stops iPhone Safari from scrolling it. */
+function lockPage() {
+  keepY = scrollY; document.documentElement.classList.add('locked');
+  Object.assign(document.body.style, { position: 'fixed', top: -keepY + 'px', left: '0', right: '0', width: '100%' });
+}
+function unlockPage() {
+  document.documentElement.classList.remove('locked');
+  Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '' });
+  scrollTo({ top: keepY, behavior: 'instant' });
+}
 function openScen(i) {
   const f = F[i]; if (!f) return;
   $('#dlgT').textContent = `Sub-scenario #${i + 2}: ${f.title}`;
@@ -216,7 +226,7 @@ function openScen(i) {
   $('#dlgB').innerHTML = `<div class="quest"><b>Clear condition:</b> ${esc(f.quest)} <span class="gold">· Reward 100 coins</span> ${done ? '<span class="state done">Cleared</span>' : ''}</div><div class="grid2"><div>${SAR.featuredBody(f, { title: 1 })}</div><div class="demo" id="dslot"></div></div>`;
   if (!demoEls[f.demo]) { const d = document.createElement('div'); SADemos[f.demo](d); demoEls[f.demo] = d; if (done) d.dataset.done = 1 }
   $('#dslot').appendChild(demoEls[f.demo]);
-  if (!dlg.open) { keepY = scrollY; opener = document.activeElement; document.documentElement.classList.add('locked'); dlg.showModal() }
+  if (!dlg.open) { opener = document.activeElement; lockPage(); dlg.showModal() }
   dlg.appendChild(box); dlg.scrollTop = 0;
   msg(`[You have entered Sub-scenario #${i + 2}.]`); curDemo = f.demo;
   setTimeout(() => dlg.open && curDemo === f.demo && say(PK[f.demo], done ? pick(['is happy to see you again.', 'waves. You already cleared this one.']) : ENTER[f.demo]), 900);
@@ -225,7 +235,7 @@ const closeDlg = () => dlg.close();
 $('.close', dlg).addEventListener('click', closeDlg);
 dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg() });
 dlg.addEventListener('close', () => { Object.values(demoEls).forEach(d => d.stopLoop && d.stopLoop()); document.body.appendChild(box);
-  document.documentElement.classList.remove('locked'); scrollTo({ top: keepY, behavior: 'instant' }); if (opener && opener.focus && opener !== document.body) opener.focus({ preventScroll: true }); if (curDemo && !st.c.includes(curDemo)) say(PK[curDemo], pick(['looks disappointed. The clear condition is still waiting.', 'sighs. You left before the demo.', 'expected you to try the demo.'])); curDemo = null });
+  unlockPage(); if (opener && opener.focus && opener !== document.body) opener.focus({ preventScroll: true }); if (curDemo && !st.c.includes(curDemo)) say(PK[curDemo], pick(['looks disappointed. The clear condition is still waiting.', 'sighs. You left before the demo.', 'expected you to try the demo.'])); curDemo = null });
 $('#scen').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openScen(+b.dataset.open) });
 document.addEventListener('click', e => { const a = e.target.closest('.sa-proof a'); if (!a) return; const i = F.findIndex(f => '#' + f.id === a.getAttribute('href')); if (i >= 0) { e.preventDefault(); openScen(i) } });
 $('#accept').addEventListener('click', () => msg('[You have accepted Main Scenario #1.]'));

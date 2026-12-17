@@ -156,3 +156,5 @@ html.locked{overflow:hidden;scrollbar-gutter:stable}
 .msg{pointer-events:none}
 dialog #msgs{left:16px;right:auto;width:min(360px,calc(100vw - 32px))}
 dialog .msg{font-size:13.5px;padding:8px 12px;background:rgba(8,16,38,.9)}
+dialog.win{-webkit-overflow-scrolling:touch}
+dialog::backdrop{touch-action:none}
