@@ -28,7 +28,7 @@ document.body.insertAdjacentHTML('afterbegin', `
 <header><div class="wrap">
   <a class="mark" href="#top">Shireen<span>.sys</span></a>
   <nav aria-label="Sections"><a href="#scenarios">Scenarios</a>${mix ? '<a href="#shop">Star Shop</a>' : ''}<a href="#side">Side quests</a><a href="#skills">Skills</a><a href="#log">Story log</a><a href="#achieve">Achievements</a><a href="#contract">Contract</a></nav>
-  <div class="hud"><a class="pill coins" id="coins" href="${mix ? '#shop' : '#scenarios'}" aria-live="polite" title="${mix ? 'Spend coins in the Star Shop' : 'Coins from cleared scenarios'}"><i class="coin"></i><b>0</b> coins</a><span class="pill cl" id="cleared">Cleared 0/6</span><button class="pill snd" type="button" id="snd" aria-pressed="true" aria-label="Sound">♪</button><button class="tbtn" type="button" id="tbtn" aria-label="Open terminal">&gt;_</button></div>
+  <div class="hud"><a class="pill coins" id="coins" href="${mix ? '#shop' : '#scenarios'}" aria-live="polite" title="${mix ? 'Spend coins in the Star Shop' : 'Coins from cleared scenarios'}"><i class="coin"></i><b>0</b> coins</a><span class="pill cl" id="cleared">Cleared 0/6</span><button class="pill chanb" type="button" id="chanb" aria-expanded="false" aria-controls="chan" title="Constellation channel: every message so far">✦<span class="sr">Constellation channel</span><b hidden>0</b></button><button class="pill snd" type="button" id="snd" aria-pressed="true" aria-label="Sound">♪</button><button class="tbtn" type="button" id="tbtn" aria-label="Open terminal">&gt;_</button></div>
 </div></header>
 <main id="top">
   <div class="wrap hero">
@@ -99,7 +99,8 @@ document.body.insertAdjacentHTML('afterbegin', `
 </main>
 <footer><div class="wrap"><span>© 2026 Shireen Ansari</span><span>Progress is saved in your browser · <button type="button" id="reset">reset everything</button></span></div></footer>
 <dialog class="win" id="dlg" aria-labelledby="dlgT"><button class="close" type="button" aria-label="Leave scenario">×</button><div class="wh" id="dlgT"></div><div id="dlgB"></div></dialog>
-<div id="msgs" aria-live="polite"></div>`);
+<div id="msgs" aria-live="polite"></div>
+<aside class="win" id="chan" hidden aria-label="Constellation channel"><button class="x" type="button" aria-label="Close channel">×</button><div class="wh">Constellation Channel</div><p class="dm-note">Every system and constellation message from this visit, newest first.</p><ol id="chanl"></ol></aside>`);
 
 $('#status').textContent = D.status; $('#name').textContent = D.name; $('#tagline').textContent = D.tagline; $('#intro').textContent = D.intro;
 $('#stats').innerHTML = D.figures.map(([n, t]) => `<div><b>${n}</b><span>${esc(t)}</span></div>`).join('');
@@ -116,9 +117,19 @@ let st = Object.assign(fresh(), store.get('sa-sys', {}) || {}); if (!Array.isArr
 const save = () => store.set('sa-sys', st);
 
 /* ---------- system messages & sound ---------- */
-const box = $('#msgs');
+const box = $('#msgs'), chan = $('#chan'), chanb = $('#chanb'), chanl = $('#chanl');
+let unread = 0;
+function logMsg(text, kind) {
+  const li = document.createElement('li'); li.className = kind || ''; const d = new Date();
+  li.innerHTML = `<time>${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}</time>`; li.append(text); chanl.prepend(li);
+  while (chanl.children.length > 80) chanl.lastElementChild.remove();
+  if (chan.hidden) { unread++; const b = $('b', chanb); b.textContent = unread > 99 ? '99+' : unread; b.hidden = false }
+}
+const setChan = open => { chan.hidden = !open; chanb.setAttribute('aria-expanded', open); if (open) { unread = 0; $('b', chanb).hidden = true } };
+chanb.addEventListener('click', () => setChan(chan.hidden)); $('.x', chan).addEventListener('click', () => setChan(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && !chan.hidden) setChan(false) });
 function msg(text, kind, ms = 6500) {
-  const el = document.createElement('div'); el.className = 'msg ' + (kind || ''); box.appendChild(el);
+  logMsg(text, kind); const el = document.createElement('div'); el.className = 'msg ' + (kind || ''); box.appendChild(el);
   while (box.children.length > (innerWidth < 600 ? 2 : 4)) box.firstElementChild.remove();
   if (reduce) el.textContent = text; else { let i = 0; const tick = () => { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, 12) }; tick() }
   setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 450) }, ms);
@@ -155,9 +166,11 @@ document.addEventListener('sa:quest', e => {
   setTimeout(() => msg(`[The constellation "${CONST[id][0]}" ${CONST[id][1]}]`, 'c'), 1600);
   if (st.c.length === 3) setTimeout(() => { msg('[Main Scenario #1 cleared!]', 'g', 8000); msg('[Hidden scenario unlocked: Contact the Developer]', 'c', 9000) }, 3000);
   if (st.c.length === 6) setTimeout(() => msg('[Every sub-scenario is cleared. The constellations are applauding.]', 'c', 9000), 4200);
+  const after = { 1: () => say('teacher', 'gives you a gold star for your first clear.'), 2: () => sys('[Constellations are placing bets on whether you will clear the main scenario.]'), 3: () => say('moon', 'saw that. It is very proud of you.'), 4: () => say('miser', 'is starting to worry about how many coins you have.'), 5: () => say('diarist', 'notes that only one scenario is left.'), 6: () => say('moon', 'says: now go and send the email.') }[st.c.length];
+  if (after) setTimeout(after, 5400);
   render(true);
 });
-$('#reset').addEventListener('click', () => { const snd = st.snd; st = fresh(); st.snd = snd; save(); $$('[data-done]').forEach(d => delete d.dataset.done); applyShop(); render(); msg('[The scenario has been reset.]') });
+$('#reset').addEventListener('click', () => { const snd = st.snd; st = fresh(); st.snd = snd; save(); $$('[data-done]').forEach(d => delete d.dataset.done); applyShop(); render(); msg('[The scenario has been reset.]'); sys('[Some constellations are confused. Did you not already do all this?]') });
 
 /* ---------- Star Shop (mix) ---------- */
 function applyShop() {
@@ -187,14 +200,15 @@ if (mix) $('#shopgrid').addEventListener('click', e => {
     msg(`[You bought "${s.name}".]`, 'g');
     if (s.fact) setTimeout(() => msg(`[Fun fact] ${s.fact}`, 'c', 9000), 500);
     if (s.pal) setTimeout(() => msg('[The sky is being repainted.]'), 500);
-    setTimeout(() => msg('[The constellation "The Miser Who Waits a Day" winces at your spending.]', 'c'), 1300);
+    const r = { shoot: ['painter', 'adds more stars than strictly necessary.'], gold: ['painter', 'is a little jealous of your brush.'], dawn: ['moon', 'is not sure about this. It prefers the night.'], aurora: ['painter', 'has never seen these colours before and is taking notes.'] }[s.id] || ['diarist', 'is copying that fact into its diary.'];
+    setTimeout(() => say(...r), 1300); setTimeout(() => say('miser', pick(['winces at your spending.', 'counts what you have left.', 'says it would have waited a day.'])), 2200);
     applyShop(); render(true);
-  } else if (b.dataset.tog) { const k = b.dataset.tog; st.on[k] = st.on[k] === false; save(); applyShop(); drawShop() }
-  else if (b.dataset.pal) { st.pal = b.dataset.pal; save(); applyShop(); drawShop(); msg('[The sky is being repainted.]') }
+  } else if (b.dataset.tog) { const k = b.dataset.tog; st.on[k] = st.on[k] === false; save(); applyShop(); drawShop(); if (st.on[k] === false) say('painter', k === 'gold' ? 'takes the golden brush back, sulking.' : 'sulks. It liked the shooting stars.') }
+  else if (b.dataset.pal) { st.pal = b.dataset.pal; save(); applyShop(); drawShop(); msg('[The sky is being repainted.]'); if (st.pal === 'night') say('moon', 'is relieved to see the night again.') }
 });
 
 /* ---------- scenario dialog ---------- */
-const dlg = $('#dlg'), demoEls = {};
+const dlg = $('#dlg'), demoEls = {}; let curDemo = null;
 function openScen(i) {
   const f = F[i]; if (!f) return;
   $('#dlgT').textContent = `Sub-scenario #${i + 2}: ${f.title}`;
@@ -203,12 +217,13 @@ function openScen(i) {
   if (!demoEls[f.demo]) { const d = document.createElement('div'); SADemos[f.demo](d); demoEls[f.demo] = d; if (done) d.dataset.done = 1 }
   $('#dslot').appendChild(demoEls[f.demo]);
   if (!dlg.open) dlg.showModal(); dlg.appendChild(box); dlg.scrollTop = 0;
-  msg(`[You have entered Sub-scenario #${i + 2}.]`);
+  msg(`[You have entered Sub-scenario #${i + 2}.]`); curDemo = f.demo;
+  setTimeout(() => dlg.open && curDemo === f.demo && say(PK[f.demo], done ? pick(['is happy to see you again.', 'waves. You already cleared this one.']) : ENTER[f.demo]), 900);
 }
 const closeDlg = () => dlg.close();
 $('.close', dlg).addEventListener('click', closeDlg);
 dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg() });
-dlg.addEventListener('close', () => { Object.values(demoEls).forEach(d => d.stopLoop && d.stopLoop()); document.body.appendChild(box) });
+dlg.addEventListener('close', () => { Object.values(demoEls).forEach(d => d.stopLoop && d.stopLoop()); document.body.appendChild(box); if (curDemo && !st.c.includes(curDemo)) say(PK[curDemo], pick(['looks disappointed. The clear condition is still waiting.', 'sighs. You left before the demo.', 'expected you to try the demo.'])); curDemo = null });
 $('#scen').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openScen(+b.dataset.open) });
 document.addEventListener('click', e => { const a = e.target.closest('.sa-proof a'); if (!a) return; const i = F.findIndex(f => '#' + f.id === a.getAttribute('href')); if (i >= 0) { e.preventDefault(); openScen(i) } });
 $('#accept').addEventListener('click', () => msg('[You have accepted Main Scenario #1.]'));
@@ -218,7 +233,8 @@ if (mix) {
   const P = [[.14, .12], [.3, .26], [.46, .1], [.6, .24], [.76, .14], [.88, .32]];
   sky = SAStarry($('#bg'), { stars: F.map((f, i) => ({ n: f.title, id: f.id, x: P[i][0], y: P[i][1] })), scenery: false,
     onStar: id => openScen(F.findIndex(f => f.id === id)),
-    onPaint: () => earn(20, '[Hidden feature found: you can paint the sky.]', 'paint'),
+    onPaint: () => { earn(20, '[Hidden feature found: you can paint the sky.]', 'paint'); painted() },
+    onHover: id => hoverProject(F.find(f => f.id === id).demo), onMoon: () => moonPoke(), onShoot: () => shot(),
     label: 'A swirling painted night sky. Six stars are projects; click one to enter its scenario, or click the dark to paint a swirl.' });
   $$('#scen .win').forEach(w => { const id = w.id; w.addEventListener('pointerenter', () => sky.hi(id)); w.addEventListener('pointerleave', () => sky.hi(null)); w.addEventListener('focusin', () => sky.hi(id)); w.addEventListener('focusout', () => sky.hi(null)) });
   applyShop();
@@ -257,9 +273,114 @@ if (mix && !reduce && !seen) {
   ov.addEventListener('click', end); addEventListener('keydown', end);
 } else corner();
 
-const AMB = { skills: ['[The constellation "The Librarian Who Cites Sources" checks that every skill has a source.]', 'c'], log: ['[Story log opened. Reading previous scenarios.]'], achieve: ['[The constellation "The Keeper of the Held-Out Set" respects a peer-reviewed paper.]', 'c'], contract: ['[You found the most important window.]', 'g'] };
-const amb = new IntersectionObserver(es => es.forEach(e => { const id = e.target.id; if (e.isIntersecting && AMB[id]) { msg(...AMB[id]); delete AMB[id]; amb.unobserve(e.target); setTimeout(() => earn(10, `[Explored: ${id === 'log' ? 'story log' : id}.]`, 'sec-' + id), 1200) } }), { threshold: .35 });
-Object.keys(AMB).forEach(id => amb.observe(document.getElementById(id)));
+/* ---------- the constellations talk ---------- */
+const NAMES = {
+  keeper: 'The Keeper of the Held-Out Set', lib: 'The Librarian Who Cites Sources', koala: 'The Koala Who Strums at Midnight',
+  gate: 'The Gatekeeper of Ten Thrones', diarist: 'The Diarist of Unsent Letters', miser: 'The Miser Who Waits a Day',
+  painter: 'The Painter of the Swirling Sky', moon: 'The Moon Over Dal Lake', teacher: 'The Teacher Who Explains It Twice', archivist: 'The Archivist of First Programs'
+};
+const PK = { pitch: 'keeper', rag: 'lib', uke: 'koala', rbac: 'gate', yap: 'diarist', oops: 'miser' };
+const HOVER = { pitch: 'leans in. It wants to know whether the model saw this data before.', rag: 'is checking that this one cites its sources.', uke: 'tunes a tiny ukulele, just in case.', rbac: 'stands a little straighter.', yap: 'is writing something down about you.', oops: 'clutches its coin purse.' };
+const ENTER = { pitch: 'reminds you to judge the shot, not the scoreline.', rag: 'whispers: ask something the page can actually answer.', uke: 'hopes you strum with feeling.', rbac: 'dares you to promote yourself.', yap: 'is a little embarrassed about its own Wrapped.', oops: 'says: put it in jail and wait a day.' };
+function pick(a) { return a[Math.floor(Math.random() * a.length)] }
+const queue = []; let busy = false, lastSaid = 0;
+function pump() { if (busy || !queue.length) return; busy = true; msg(...queue.shift()); lastSaid = Date.now(); setTimeout(() => { busy = false; pump() }, 1500) }
+function sys(text, kind = 'c') { queue.push([text, kind]); if (queue.length > 4) queue.shift(); pump() }
+function say(k, text) { sys(`[The constellation "${NAMES[k]}" ${text}]`) }
+const said = new Set(); const first = (key, fn) => { if (!said.has(key)) { said.add(key); fn() } };
+let sponsored = 0;
+function sponsor(k, n) { if (sponsored + n > 200) return; sponsored += n; setTimeout(() => { st.coins += n; save(); render(true); coinSnd(); msg(`[The constellation "${NAMES[k]}" has sponsored ${n} coins.]`, 'g') }, 2600) }
+
+// projects: hover a card (or its star) for a moment
+function hoverProject(demo) { first('h-' + demo, () => say(PK[demo], HOVER[demo])) }
+$$('#scen .win').forEach(w => { let t; w.addEventListener('pointerenter', () => { t = setTimeout(() => hoverProject(F[+w.dataset.i].demo), 700) }); w.addEventListener('pointerleave', () => clearTimeout(t)) });
+
+// the sky (mix only)
+let paints = 0, pokes = 0, shots = 0;
+function painted() {
+  paints++;
+  if (paints === 3) say('painter', 'is watching your brushwork.');
+  if (paints === 8) { say('painter', 'thinks you have talent.'); sponsor('painter', 20) }
+  if (paints === 20) say('painter', 'asks you to leave some sky for the stars.');
+  if (paints === 40) sys('[The sky is mostly yours now.]');
+}
+function moonPoke() {
+  pokes++;
+  if (pokes === 1) { say('moon', 'blushes.'); sponsor('moon', 15); return }
+  if (Date.now() - lastSaid < 2500) return;
+  const L = [['moon', 'says the moon over the lake back home is brighter.'], ['moon', 'is shy. Please stop poking it.'], ['painter', 'says the moon was the hardest part to paint.'], ['koala', 'thinks the moon looks like a ukulele pick.'], ['moon', 'has gone a little more golden.']];
+  say(...L[(pokes - 2) % L.length]);
+}
+function shot() { if (shots >= 5 || Math.random() > .4 || Date.now() - lastSaid < 4000) return; shots++; say(pick(Object.keys(NAMES)), pick(['threw a shooting star across the sky.', 'says: make a wish.', 'is showing off.'])) }
+
+// sections, and the bottom of the page
+const SEC = {
+  scenarios: () => sys('[Six constellations are each watching a different window.]'),
+  shop: () => say('miser', 'is nervous about this window.'),
+  side: () => say('archivist', 'is proud of these smaller scenarios.'),
+  skills: () => say('lib', 'checks that every skill has a source.'),
+  log: () => say('moon', 'remembers Kashmir.'),
+  achieve: () => say('keeper', 'respects a peer-reviewed paper.'),
+  contract: () => { sys('[You found the most important window.]', 'g'); say('teacher', 'says: just send the email.') }
+};
+const PAY = ['skills', 'log', 'achieve', 'contract'];
+const secObs = new IntersectionObserver(es => es.forEach(e => {
+  const id = e.target.id; if (!e.isIntersecting || !SEC[id]) return;
+  SEC[id](); delete SEC[id]; secObs.unobserve(e.target);
+  if (PAY.includes(id)) setTimeout(() => earn(10, `[Explored: ${id === 'log' ? 'story log' : id}.]`, 'sec-' + id), 1200);
+}), { threshold: .3 });
+Object.keys(SEC).forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el) });
+const footObs = new IntersectionObserver(es => { if (es[0].isIntersecting) { footObs.disconnect(); say('archivist', 'notes that you read all the way to the end. Rare.'); sponsor('archivist', 15) } });
+footObs.observe($('footer'));
+
+// clicks: code, live apps, email, filters, skills, frantic clicking
+let clicks = [], calmUntil = 0;
+document.addEventListener('click', e => {
+  const now = Date.now(); clicks = clicks.filter(t => now - t < 1500); clicks.push(now);
+  if (clicks.length >= 7 && now > calmUntil) { calmUntil = now + 25000; clicks = []; say(...pick([['gate', 'asks you to click more slowly. The thrones are shaking.'], ['miser', 'says patience is cheaper.'], ['koala', 'dropped its ukulele.']])) }
+  const a = e.target.closest('a'), b = e.target.closest('button');
+  if (a) {
+    const h = a.getAttribute('href') || '';
+    if (h.startsWith('mailto:')) contactCheer();
+    else if (/python-practice/.test(h)) first('pp', () => say('archivist', 'says everyone starts with rock-paper-scissors.'));
+    if (/github\.com/.test(h)) first('code', () => { say('lib', 'approves of reading the source code.'); sponsor('lib', 10) });
+    else if (/^https?:/.test(h) && !/linkedin|ieee|doi/.test(h)) first('live', () => say('keeper', 'is impressed that it is still online.'));
+    else if (/linkedin/.test(h)) first('li', () => say('diarist', 'wonders what you will write to her.'));
+    else if (/ieee|doi/.test(h)) first('paper', () => say('keeper', 'insists you read the evaluation section first.'));
+  }
+  if (b && b.matches('[data-copy]')) contactCheer();
+  if (b && b.closest('#filters')) first('filter', () => say('archivist', 'is sorting the archive with you.'));
+  if (b && b.closest('#sk')) {
+    const t = b.textContent;
+    const r = /teach|explain/i.test(t) ? ['sk-t', 'teacher', 'is beaming.']
+      : /rag|retriev|faiss|embed|llm|lang/i.test(t) ? ['sk-r', 'lib', 'nods. It knows this one well.']
+      : /scikit|xgboost|torch|machine|ml\b|evaluat|model/i.test(t) ? ['sk-m', 'keeper', 'asks how it was evaluated.']
+      : /react|next|node|sql|postgres|web|full/i.test(t) ? ['sk-w', 'gate', 'remembers the ten thrones fondly.']
+      : ['sk', 'teacher', 'says every Lv. here was earned in a real project.'];
+    first(r[0], () => say(r[1], r[2]));
+  }
+});
+function contactCheer() { first('contact', () => { sys('[Every constellation is cheering.]', 'g'); say('teacher', 'says that was the best click on this page.'); sponsor('teacher', 50) }) }
+
+// idle, and coming back to the tab
+let lastAct = Date.now(), lastIdle = 0, idles = 0, awayAt = 0, backs = 0;
+for (const ev of ['pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(ev, () => { lastAct = Date.now() }, { passive: true });
+const IDLE = [['moon', 'is waiting patiently. It is used to waiting.'], ['koala', 'has fallen asleep.'], ['teacher', 'asks if you have any questions.'], ['miser', 'notes that standing still is free.'], ['painter', 'is repainting a corner of the sky out of boredom.'], ['diarist', 'writes: "The visitor has gone quiet."']].sort(() => Math.random() - .5);
+setInterval(() => { const now = Date.now(); if (document.hidden || dlg.open || idles >= 4 || now - lastAct < 30000 || now - lastIdle < 45000) return; lastIdle = now; say(...IDLE[idles++ % IDLE.length]) }, 5000);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { awayAt = Date.now(); return }
+  if (awayAt && Date.now() - awayAt > 8000 && backs < 3) say(...[['diarist', 'wrote down how long you were away.'], ['moon', 'kept the sky lit while you were gone.'], ['koala', 'missed you.']][backs++]);
+});
+
+// returning visitors and the time of day
+st.v = (st.v || 0) + 1; save();
+setTimeout(() => {
+  if (st.v > 1) sys(`[The constellations remember you. This is visit #${st.v}.]`);
+  if (st.v > 1 && st.c.length) say('diarist', `reminds you that you have cleared ${st.c.length} of 6.`);
+  const h = new Date().getHours();
+  if (h < 5) say('koala', 'approves of your hours.'); else if (h < 8) say('moon', 'is about to set. You are up early.');
+}, mix && !seen ? 5600 : 4200);
+
 
 const term = SAR.terminal({ prompt: 'system@scenario: ~', greet: '[System] Terminal access granted. Type "help".',
   onOpen: () => earn(50, '[Hidden feature found: the terminal.]', 'term'),

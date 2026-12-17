@@ -126,7 +126,7 @@ window.SAStarry = function (host, opts = {}) {
     if (!running) return; raf = requestAnimationFrame(frame);
     const now = performance.now(); if (now - last < 30) return; last = now;
     drops = drops.filter(d => (d.s *= .985, Math.abs(d.s) > .05));
-    if (shoot && now > nextShot) { const x = W * (.1 + Math.random() * .7), y = H * (.03 + Math.random() * .3), a = .35 + Math.random() * .5, len = 260 + Math.random() * 300; streaks.push({ x, y, vx: Math.cos(a) * len, vy: Math.sin(a) * len, t0: now, dur: 700 + Math.random() * 400 }); nextShot = now + 2500 + Math.random() * 4500 }
+    if (shoot && now > nextShot) { const x = W * (.1 + Math.random() * .7), y = H * (.03 + Math.random() * .3), a = .35 + Math.random() * .5, len = 260 + Math.random() * 300; streaks.push({ x, y, vx: Math.cos(a) * len, vy: Math.sin(a) * len, t0: now, dur: 700 + Math.random() * 400 }); nextShot = now + 2500 + Math.random() * 4500; opts.onShoot && opts.onShoot() }
     streaks = streaks.filter(s => now - s.t0 < s.dur);
     step(1); drawOver(now);
   }
@@ -136,12 +136,15 @@ window.SAStarry = function (host, opts = {}) {
   ocv.addEventListener('pointermove', e => {
     const n = near(e); mouse = { x: n.x, y: n.y, r: 120, s: 2.2 };
     if (gold && !reduce) { const now = performance.now(); if (now - lastTrail > 40) { lastTrail = now; burst(n.x, n.y, 3, ['#ffd166', '#ffe9a0', '#fff6cf']) } }
-    if (hov !== n.best) { hov = n.best; ocv.style.cursor = hov >= 0 ? 'pointer' : 'crosshair'; if (reduce) drawOver(0) }
+    const onMoon = Math.hypot(n.x - W * .9, n.y - H * .12) < Math.min(W, H) * .07;
+    if (hov !== n.best) { hov = n.best; if (hov >= 0 && opts.onHover) opts.onHover(stars[hov].id); if (reduce) drawOver(0) }
+    ocv.style.cursor = hov >= 0 || (onMoon && opts.onMoon) ? 'pointer' : 'crosshair';
   });
   ocv.addEventListener('pointerleave', () => { mouse = null; hov = -1; if (reduce) drawOver(0) });
   ocv.addEventListener('click', e => {
     const n = near(e);
     if (n.best >= 0) { opts.onStar && opts.onStar(stars[n.best].id); return }
+    if (opts.onMoon && Math.hypot(n.x - W * .9, n.y - H * .12) < Math.min(W, H) * .07) { burst(W * .9, H * .12, 50, P.GOLD); opts.onMoon(); return }
     drops.push({ x: n.x, y: n.y, r: gold ? 130 : 90, s: (Math.random() < .5 ? 1 : -1) * (gold ? 3.2 : 2.6) });
     burst(n.x, n.y, gold ? 140 : 70, gold ? ['#ffd166', '#ffe9a0', '#fff6cf', '#ffffff'] : P.GOLD);
     opts.onPaint && opts.onPaint();
