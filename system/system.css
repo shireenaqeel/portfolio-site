@@ -150,3 +150,9 @@ button.pill.chanb b[hidden]{display:none}
 #chan li.c{color:var(--gold);border-color:rgba(255,215,106,.3);background:rgba(255,215,106,.06)}
 #chan li.g{color:var(--good);border-color:rgba(124,240,184,.3)}
 #chan li time{display:block;font:11.5px var(--mono);color:var(--mute);margin-bottom:2px}
+/* scenario window: pinned to the screen, page behind it stays put */
+dialog.win{position:fixed;inset:0;margin:auto;height:fit-content;overscroll-behavior:contain}
+html.locked{overflow:hidden;scrollbar-gutter:stable}
+.msg{pointer-events:none}
+dialog #msgs{left:16px;right:auto;width:min(360px,calc(100vw - 32px))}
+dialog .msg{font-size:13.5px;padding:8px 12px;background:rgba(8,16,38,.9)}
