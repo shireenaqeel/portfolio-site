@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shireen Ansari · starry night</title>
+<meta name="description" content="Shireen Ansari: Python, machine learning and RAG developer. A painted night sky where every star is a project.">
+<meta name="theme-color" content="#101c4a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/common.css">
+<style>
+:root{color-scheme:dark;--bg:#101c4a;--ink:#f4f1e4;--mute:#b9c3e0;--line:rgba(244,211,94,.3);--soft:rgba(255,255,255,.07);--acc:#f4d35e;--acc2:#9cc2f0;--acc-ink:#14204d;--good:#8fe3c0;--r:20px;--mono:"JetBrains Mono",ui-monospace,monospace;--serif:Fraunces,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(34px,4.6vw,56px);color:#fbf3cf}
+h3{font-size:clamp(24px,2.6vw,32px)}
+p{margin:0 0 .85em;max-width:66ch}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding-block:clamp(56px,8vw,110px)}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:58ch;margin-top:12px}
+header{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s}
+header.solid{background:rgba(16,28,74,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.mark{font:600 24px var(--serif);font-variation-settings:"SOFT" 100;color:#fbf3cf;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:2px;flex:1;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav a{flex:none;color:#dfe6f7;text-decoration:none;font-weight:700;font-size:15px;padding:10px;border-radius:12px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+nav a:hover{background:rgba(255,255,255,.1)}
+.tbtn{flex:none;font:13px var(--mono);min-height:40px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:rgba(16,28,74,.6);color:#dfe6f7;cursor:pointer}
+/* hero */
+.hero{position:relative;height:100vh;min-height:640px;max-height:980px;overflow:hidden;background:#16296b}
+.hero .sky{position:absolute;inset:0}
+.hero .card{position:absolute;z-index:3;left:max(4vw,16px);bottom:clamp(28px,8vh,90px);max-width:560px;padding:clamp(22px,3vw,34px);border-radius:32px;background:rgba(14,26,72,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid rgba(244,211,94,.25);box-shadow:0 20px 50px rgba(5,10,35,.45)}
+.hero h1{font-size:clamp(44px,6.4vw,80px);color:#fbf3cf;letter-spacing:-.01em}
+.hero .tl{font-family:var(--serif);font-style:italic;font-variation-settings:"SOFT" 100;font-size:clamp(19px,2vw,24px);margin:8px 0 8px;color:#fff6d0}
+.hero p{color:#d6def3;font-size:16.5px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;background:rgba(143,227,192,.14);color:#bff3dc;margin-bottom:14px}
+.status i{width:9px;height:9px;border-radius:50%;background:#5fe0a0;box-shadow:0 0 0 4px rgba(95,224,160,.2)}
+.hint{font-size:14px;color:#c9d3ee;margin:14px 0 0}
+.hint kbd{font:12px var(--mono);padding:1px 6px;border:1px solid var(--line);border-radius:6px}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.figs b{display:block;font:600 clamp(44px,5vw,64px)/1 var(--serif);font-variation-settings:"SOFT" 100;color:var(--acc)}
+.figs span{color:var(--mute);font-size:15px}
+@media (max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .card{right:max(4vw,16px)}}
+/* featured */
+.feat{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,3.5vw,48px);align-items:start;padding:clamp(22px,3.5vw,44px);margin-top:28px;border-radius:36px;background:linear-gradient(160deg,#1a2b6e,#132259);border:1.5px solid var(--line);position:relative;transition:box-shadow .6s}
+.feat.glow{box-shadow:0 0 0 3px var(--acc),0 0 60px rgba(244,211,94,.35)}
+.feat:nth-of-type(even) .demo{order:-1}
+.feat .sa-head{font-size:clamp(28px,3vw,38px);margin-bottom:12px;color:#fbf3cf}
+.feat .sa-head::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.3em;vertical-align:-.05em;border-radius:50%;background:radial-gradient(circle,#fffbe6 0 22%,#f4d35e 23% 38%,transparent 39% 50%,rgba(220,235,250,.8) 51% 60%,transparent 61%)}
+.demo{background:rgba(8,16,48,.45);border:1.5px solid rgba(156,194,240,.25);border-radius:26px;padding:clamp(12px,2vw,20px)}
+@media (max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}.feat:nth-of-type(even) .demo{order:0}}
+.wave{display:block;width:100%;height:34px}
+/* more */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.proj{background:rgba(255,255,255,.05);border:1.5px solid rgba(156,194,240,.22);border-radius:26px;padding:22px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.proj:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--acc)}
+.proj h3{font-size:23px;margin-bottom:8px}
+.proj p{font-size:15.5px;color:#d3dbf0}
+.proj[hidden]{display:none}
+.proj .sa-mlinks{margin-top:auto;padding-top:10px}
+.sa-jrow h4{font-family:Nunito,sans-serif;font-weight:800;font-size:16.5px}
+.paperbox{border-radius:36px;padding:clamp(24px,4vw,48px);background:#f6ecc4;color:#1c2350}
+.paperbox h3{font-size:clamp(24px,3vw,34px);margin:8px 0 12px}
+.paperbox a{color:#1d3a8a}.paperbox .sa-btn{background:#1c2350;color:#f6ecc4;border-color:#1c2350}
+.hire{background:linear-gradient(180deg,#101c4a,#0b1438)}
+footer{padding:30px 0 44px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="wrap">
+  <a class="mark" href="#top">Shireen</a>
+  <nav aria-label="Sections"><a href="#work">Projects</a><a href="#more">More</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#paper">Paper</a><a href="#hire">Hire me</a></nav>
+  <button class="tbtn" type="button" id="tbtn">&gt;_ terminal</button>
+</div></header>
+<main id="top">
+<section class="hero" aria-label="Introduction" style="padding:0">
+  <div class="sky" id="sky"></div>
+  <div class="card">
+    <div class="status"><i></i><span id="status"></span></div>
+    <h1 id="name"></h1>
+    <p class="tl" id="tagline"></p>
+    <p id="intro"></p>
+    <div class="sa-links"><a class="sa-btn hot" href="#work">See the stars up close</a><a class="sa-btn" href="#hire">Work with me</a></div>
+    <p class="hint">Every star is a project. Move through the sky to stir it, click the dark to paint a swirl, press <kbd>`</kbd> for a terminal.</p>
+  </div>
+</section>
+
+<section style="padding-block:clamp(36px,5vw,56px);background:#0d1840"><div class="wrap figs" id="figs"></div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Six stars, up close</h2>
+  <p class="lede">Each one holds a small working piece of the real thing. Play with it here; the full apps are a click away.</p>
+  <div id="feats"></div>
+</div></section>
+
+<section id="more" style="background:#0d1840"><div class="wrap">
+  <h2>The smaller lights</h2>
+  <p class="lede">Research, a take-home task, an honest miss and my first Python programs.</p>
+  <div class="sa-filters" id="filters" role="group" aria-label="Filter projects"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills, each tied to the work that proves it</h2>
+  <p class="lede">Pick one to see where I used it. The number is how many projects or roles use it.</p>
+  <div class="sa-skills" id="sk" role="group" aria-label="Skills"></div>
+  <div class="sa-proof" id="proof" aria-live="polite"></div>
+</div></section>
+
+<section id="journey" style="background:#0d1840"><div class="wrap">
+  <h2>From Srinagar to shipping software</h2>
+  <p class="lede">School and university in Kashmir, research at IIT Jammu, ML for clients, a live platform and teaching in Telangana. Now freelancing.</p>
+  <div id="jr"></div>
+</div></section>
+
+<section id="paper"><div class="wrap">
+  <div class="paperbox"><div style="font-weight:800;font-size:14px;opacity:.7">Publication · IEEE CISCT 2026</div><div id="pp"></div></div>
+  <h3 style="margin-top:56px">Certificates</h3>
+  <ul class="sa-certs" id="certs"></ul>
+</div></section>
+
+<section id="hire" class="hire"><div class="wrap">
+  <h2>Need something built? I take freelance and contract work.</h2>
+  <p class="lede">I work remotely from Hyderabad. I build it, deploy it, and tell you plainly what works and what doesn't.</p>
+  <div class="sa-offers" id="offers"></div>
+  <div class="sa-contact" id="contact"></div>
+</div></section>
+</main>
+<footer style="background:#0b1438"><div class="wrap"><span>© 2026 Shireen Ansari</span><span>Sky painted live in your browser, stroke by stroke</span></div></footer>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/common.js"></script>
+<script src="../shared/demos.js"></script>
+<script src="../shared/starry.js"></script>
+<script>
+{
+const D=SA,{$,$$,esc}=SAR;
+$('#status').textContent=D.status;$('#name').textContent=D.name;$('#tagline').textContent=D.tagline;$('#intro').textContent=D.intro;
+$('#figs').innerHTML=D.figures.map(([n,t])=>`<div><b>${n}</b><span>${esc(t)}</span></div>`).join('');
+$('#feats').innerHTML=D.featured.map(f=>`<article class="feat" id="${f.id}"><div>${SAR.featuredBody(f,{title:1})}</div><div class="demo" data-demo="${f.demo}"></div></article>`).join('');
+D.featured.forEach(f=>SADemos[f.demo]($(`#${f.id} [data-demo]`)));
+$('#grid').innerHTML=D.more.map(m=>`<article class="proj" data-c="${m.c.join(' ')}">${SAR.moreCard(m)}</article>`).join('');
+SAR.filters($('#filters'),()=>$$('#grid .proj'));
+SAR.skills($('#sk'),$('#proof'));SAR.journey($('#jr'));SAR.paper($('#pp'));SAR.certs($('#certs'));SAR.offers($('#offers'));SAR.contact($('#contact'));
+const glow=id=>{const el=document.getElementById(id);if(!el)return;SAR.go(id);if(el.classList.contains('feat')){el.classList.add('glow');setTimeout(()=>el.classList.remove('glow'),2200)}};
+const narrow=innerWidth<700;
+const POS=narrow?[[.2,.1],[.5,.07],[.8,.1],[.3,.22],[.62,.2],[.88,.28]]:[[.52,.14],[.66,.24],[.78,.1],[.6,.42],[.34,.12],[.72,.58]];
+SAStarry($('#sky'),{stars:D.featured.map((f,i)=>({n:f.title,id:f.id,x:POS[i][0],y:POS[i][1]})),onStar:glow,label:'A swirling painted night sky. Six bright stars are projects; click one to jump to it.'});
+const term=SAR.terminal({open:glow});$('#tbtn').addEventListener('click',term.toggle);
+const hdr=$('#hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
+}
+</script>
+</body>
+</html>
