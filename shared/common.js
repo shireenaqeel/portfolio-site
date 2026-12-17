@@ -96,7 +96,7 @@
         if (k === 'open' || k === 'cd') { const id = IDS[(a[0] || '').toLowerCase()]; if (id) { pr('opening ' + a[0] + '…', 'g'); close(); (opts.open || go)(id) } else pr('open what? try: open pitchsense'); return }
         if (CMD[k]) CMD[k](a); else pr(`${c}: command not found. Type "help".`);
       };
-      const open = () => { box.hidden = false; if (!greeted) { pr(opts.greet || 'Hi! You found the terminal. Type "help" to look around.', 'g'); greeted = true } inp.focus() };
+      const open = () => { box.hidden = false; if (!greeted) { pr(opts.greet || 'Hi! You found the terminal. Type "help" to look around.', 'g'); greeted = true; opts.onOpen && opts.onOpen() } inp.focus() };
       const close = () => { box.hidden = true };
       $('.bar button', box).addEventListener('click', close);
       $('form', box).addEventListener('submit', e => { e.preventDefault(); const v = inp.value; inp.value = ''; if (v.trim()) { hist.push(v); hi = hist.length } run(v) });

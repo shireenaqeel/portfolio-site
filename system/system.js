@@ -1,5 +1,6 @@
 /* "System window" portfolio: projects are scenarios you clear by using their demos.
-   Used by /system/ (plain space background) and /mix/ (painted starry sky). */
+   /system/ uses a plain space background; /mix/ (body.mix) paints a live starry sky and adds
+   an opening cinematic, a constellation that draws itself as you clear scenarios, and a Star Shop. */
 {
 const D = SA, { $, $$, esc, reduce, store } = SAR, mix = document.body.classList.contains('mix');
 const CONST = {
@@ -10,14 +11,24 @@ const CONST = {
   yap: ['The Diarist of Unsent Letters', 'wants a Wrapped of their own.'],
   oops: ['The Miser Who Waits a Day', 'respects your restraint.']
 };
+const SHOP = [
+  { id: 'shoot', name: 'Shooting stars', price: 100, desc: 'Stars streak across the sky every few seconds.', toggle: 1 },
+  { id: 'gold', name: 'Golden brush', price: 150, desc: 'Click the sky for big gold swirls, and leave a gold trail as you move.', toggle: 1 },
+  { id: 'dawn', name: 'Dawn sky', price: 200, desc: 'Repaints the whole sky in dawn colours, one stroke at a time.', pal: 1 },
+  { id: 'aurora', name: 'Aurora sky', price: 200, desc: 'Repaints the sky in aurora greens and violets.', pal: 1 },
+  { id: 'f1', name: 'Fun fact', price: 30, desc: 'A true thing about Shireen.', fact: 'In Class 10 she scored 99.2% and ranked 3rd in the J&K state ranking.' },
+  { id: 'f2', name: 'Fun fact', price: 30, desc: 'A true thing about Shireen.', fact: 'Her first Python programs were a quiz, Mad Libs and rock-paper-scissors. They are still on her GitHub.' },
+  { id: 'f3', name: 'Fun fact', price: 30, desc: 'A true thing about Shireen.', fact: 'She built Ukoala in 17 planned phases, from a chord library to hosting, and finished every one.' },
+  { id: 'f4', name: 'Fun fact', price: 30, desc: 'A true thing about Shireen.', fact: 'When her sales forecast could not beat a naive baseline, she wrote that in the app instead of hiding it.' }
+];
 const F = D.featured, idxOf = demo => F.findIndex(f => f.demo === demo);
 
 document.body.insertAdjacentHTML('afterbegin', `
 <div id="bg" aria-hidden="${mix ? 'false' : 'true'}"></div>
 <header><div class="wrap">
   <a class="mark" href="#top">Shireen<span>.sys</span></a>
-  <nav aria-label="Sections"><a href="#scenarios">Scenarios</a><a href="#side">Side quests</a><a href="#skills">Skills</a><a href="#log">Story log</a><a href="#achieve">Achievements</a><a href="#contract">Contract</a></nav>
-  <div class="hud"><span class="pill coins" id="coins" aria-live="polite"><i class="coin"></i><b>0</b> coins</span><span class="pill cl" id="cleared">Cleared 0/6</span><button class="tbtn" type="button" id="tbtn">&gt;_</button></div>
+  <nav aria-label="Sections"><a href="#scenarios">Scenarios</a>${mix ? '<a href="#shop">Star Shop</a>' : ''}<a href="#side">Side quests</a><a href="#skills">Skills</a><a href="#log">Story log</a><a href="#achieve">Achievements</a><a href="#contract">Contract</a></nav>
+  <div class="hud"><a class="pill coins" id="coins" href="${mix ? '#shop' : '#scenarios'}" aria-live="polite" title="${mix ? 'Spend coins in the Star Shop' : 'Coins from cleared scenarios'}"><i class="coin"></i><b>0</b> coins</a><span class="pill cl" id="cleared">Cleared 0/6</span><button class="pill snd" type="button" id="snd" aria-pressed="true" aria-label="Sound">♪</button><button class="tbtn" type="button" id="tbtn" aria-label="Open terminal">&gt;_</button></div>
 </div></header>
 <main id="top">
   <div class="wrap hero">
@@ -28,6 +39,7 @@ document.body.insertAdjacentHTML('afterbegin', `
         <dt>Class</dt><dd>Python and machine-learning developer</dd>
         <dt>Location</dt><dd>${esc(D.location)} · works remotely</dd>
         <dt>Exclusive attributes</dt><dd class="attrs"><span>Ships it live: 5 apps online</span><span>Honest evaluator</span><span>Published at IEEE</span><span>Teaches what she builds</span></dd>
+        <dt>Sponsor</dt><dd><a href="#contract">None yet. Be the first.</a></dd>
       </dl>
       <p class="ev" id="tagline"></p><p id="intro" style="color:var(--mute)"></p>
       <div class="stats" id="stats"></div>
@@ -42,6 +54,7 @@ document.body.insertAdjacentHTML('afterbegin', `
       </dl>
       <div class="bar"><i id="mainbar"></i></div><div class="dm-note" id="mainp" style="margin:0 0 14px">0 of 3 sub-scenarios cleared</div>
       <a class="sa-btn hot" href="#scenarios" id="accept">Accept scenario</a>
+      ${mix ? '<p class="dm-note">Each scenario you clear lights its star in the sky and joins your constellation.</p>' : ''}
     </div>
   </div>
 
@@ -50,6 +63,11 @@ document.body.insertAdjacentHTML('afterbegin', `
     <p class="lede">Six projects. Enter one, meet its clear condition by using the small demo inside, and collect the reward.</p>
     <div class="scen" id="scen"></div>
   </div></section>
+
+  ${mix ? `<section id="shop" style="padding-top:0"><div class="wrap"><div class="win"><div class="wh">Star Shop</div>
+    <div class="shophead"><p class="lede" style="margin:0">Spend coins from cleared scenarios and hidden finds. The sky changes as you buy. Contact details are always free.</p><span class="pill coins"><i class="coin"></i><b id="shopcoins">0</b> coins</span></div>
+    <div class="shop" id="shopgrid"></div>
+  </div></div></section>` : ''}
 
   <section id="side" style="padding-top:0"><div class="wrap">
     <h2 class="sh">Side scenarios</h2>
@@ -79,7 +97,7 @@ document.body.insertAdjacentHTML('afterbegin', `
     <div class="sa-offers" id="offers"></div><div class="sa-contact" id="contact"></div>
   </div></div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Shireen Ansari</span><span>Progress is saved in your browser · <button type="button" id="reset">reset scenario</button></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Shireen Ansari</span><span>Progress is saved in your browser · <button type="button" id="reset">reset everything</button></span></div></footer>
 <dialog class="win" id="dlg" aria-labelledby="dlgT"><button class="close" type="button" aria-label="Leave scenario">×</button><div class="wh" id="dlgT"></div><div id="dlgB"></div></dialog>
 <div id="msgs" aria-live="polite"></div>`);
 
@@ -92,7 +110,12 @@ $('#sidegrid').innerHTML = D.more.map(m => `<div class="win" data-c="${m.c.join(
 SAR.filters($('#filters'), () => $$('#sidegrid .win'));
 SAR.skills($('#sk'), $('#proof'), { level: 1 }); SAR.journey($('#jr')); SAR.paper($('#pp')); SAR.certs($('#certs')); SAR.offers($('#offers')); SAR.contact($('#contact'));
 
-/* ---------- system messages ---------- */
+/* ---------- state ---------- */
+const fresh = () => ({ c: [], coins: 0, owned: [], pal: 'night', on: {}, f: {}, snd: true });
+let st = Object.assign(fresh(), store.get('sa-sys', {}) || {}); if (!Array.isArray(st.c)) st = fresh();
+const save = () => store.set('sa-sys', st);
+
+/* ---------- system messages & sound ---------- */
 const box = $('#msgs');
 function msg(text, kind, ms = 6500) {
   const el = document.createElement('div'); el.className = 'msg ' + (kind || ''); box.appendChild(el);
@@ -101,30 +124,74 @@ function msg(text, kind, ms = 6500) {
   setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 450) }, ms);
 }
 let actx = null;
-function chime() { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); const t = actx.currentTime; [880, 1320].forEach((f, k) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + k * .09); g.gain.linearRampToValueAtTime(.12, t + k * .09 + .01); g.gain.exponentialRampToValueAtTime(.001, t + k * .09 + .35); o.connect(g); g.connect(actx.destination); o.start(t + k * .09); o.stop(t + k * .09 + .4) }) } catch (e) {} }
+function tone(freqs, gap = .09, vol = .12) { if (!st.snd) return; try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); const t = actx.currentTime; freqs.forEach((f, k) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + k * gap); g.gain.linearRampToValueAtTime(vol, t + k * gap + .01); g.gain.exponentialRampToValueAtTime(.001, t + k * gap + .35); o.connect(g); g.connect(actx.destination); o.start(t + k * gap); o.stop(t + k * gap + .4) }) } catch (e) {} }
+const chime = () => tone([880, 1320]), coinSnd = () => tone([1568, 2093], .06, .08), buySnd = () => tone([660, 880, 1100], .07, .1);
+const sndBtn = $('#snd');
+const drawSnd = () => { sndBtn.textContent = st.snd ? '♪' : '♪̸'; sndBtn.setAttribute('aria-pressed', st.snd); sndBtn.title = st.snd ? 'Sound is on' : 'Sound is off' };
+sndBtn.addEventListener('click', () => { st.snd = !st.snd; save(); drawSnd(); if (st.snd) coinSnd() });
 
-/* ---------- progress ---------- */
-let st = store.get('sa-sys', null); if (!st || !Array.isArray(st.c)) st = { c: [], coins: 0 };
+/* ---------- coins & progress ---------- */
+let sky = null, space = null;
+function earn(n, why, flag) {
+  if (flag) { if (st.f[flag]) return; st.f[flag] = 1 }
+  st.coins += n; save(); render(true); coinSnd(); msg(`${why} [+${n} coins]`, 'g');
+}
 function render(bump) {
   $('#coins b').textContent = st.coins; $('#cleared').textContent = `Cleared ${st.c.length}/6`;
   if (bump) { const p = $('#coins'); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump') }
   F.forEach((f, i) => { const done = st.c.includes(f.demo), w = $(`#scen [data-i="${i}"]`); w.classList.toggle('cleared', done); const s = $('.state', w); s.textContent = done ? 'Cleared' : 'Not cleared'; s.classList.toggle('done', done) });
   const n = Math.min(3, st.c.length); $('#mainbar').style.width = (n / 3 * 100) + '%'; $('#mainp').textContent = n >= 3 ? 'Main scenario cleared. The contract is unlocked.' : `${n} of 3 sub-scenarios cleared`;
   const un = st.c.length >= 3; $('#cwin').classList.toggle('unlocked', un); $('#clocked').textContent = un ? 'Unlocked. You cleared the main scenario, so here is the reward: a developer who ships.' : 'This scenario unlocks after 3 sub-scenarios. The email below works either way.';
-  if (bg && bg.lit) bg.lit(st.c.map(idxOf));
+  if (sky) sky.lit(st.c.map(d => F[idxOf(d)].id));
+  if (space) space.lit(st.c.map(idxOf));
+  if (mix) drawShop();
 }
 document.addEventListener('sa:quest', e => {
   const id = e.detail.id, i = idxOf(id); if (i < 0 || st.c.includes(id)) return;
-  st.c.push(id); st.coins += 100; store.set('sa-sys', st); chime();
+  st.c.push(id); st.coins += 100; save(); chime();
   const qb = dlg.open && $('.quest', dlg); if (qb && !$('.state', qb)) qb.insertAdjacentHTML('beforeend', ' <span class="state done">Cleared · +100 coins</span>');
   msg(`[Sub-scenario #${i + 2} "${F[i].title}" cleared!]`, 'g'); setTimeout(() => msg('[Reward: 100 coins]', 'g'), 700);
-  setTimeout(() => msg(`[The constellation "${CONST[id][0]}" ${CONST[id][1]}]`, 'c'), 1500);
-  setTimeout(() => msg(`[The constellation "${CONST[id][0]}" has sponsored 100 coins.]`, 'c'), 2500);
-  if (st.c.length === 3) setTimeout(() => { msg('[Main Scenario #1 cleared!]', 'g', 8000); msg('[Hidden scenario unlocked: Contact the Developer]', 'c', 9000) }, 3400);
-  if (st.c.length === 6) setTimeout(() => msg('[Every sub-scenario is cleared. The constellations are applauding.]', 'c', 9000), 4300);
+  if (mix) setTimeout(() => msg(`[A star has joined your constellation. ${st.c.length} of 6 lit.]`), 1100);
+  setTimeout(() => msg(`[The constellation "${CONST[id][0]}" ${CONST[id][1]}]`, 'c'), 1600);
+  if (st.c.length === 3) setTimeout(() => { msg('[Main Scenario #1 cleared!]', 'g', 8000); msg('[Hidden scenario unlocked: Contact the Developer]', 'c', 9000) }, 3000);
+  if (st.c.length === 6) setTimeout(() => msg('[Every sub-scenario is cleared. The constellations are applauding.]', 'c', 9000), 4200);
   render(true);
 });
-$('#reset').addEventListener('click', () => { st = { c: [], coins: 0 }; store.set('sa-sys', st); $$('[data-done]').forEach(d => delete d.dataset.done); render(); msg('[The scenario has been reset.]') });
+$('#reset').addEventListener('click', () => { const snd = st.snd; st = fresh(); st.snd = snd; save(); $$('[data-done]').forEach(d => delete d.dataset.done); applyShop(); render(); msg('[The scenario has been reset.]') });
+
+/* ---------- Star Shop (mix) ---------- */
+function applyShop() {
+  if (!sky) return;
+  sky.palette(st.owned.includes(st.pal) || st.pal === 'night' ? st.pal : 'night');
+  sky.shooting(st.owned.includes('shoot') && st.on.shoot !== false);
+  sky.gold(st.owned.includes('gold') && st.on.gold !== false);
+}
+function drawShop() {
+  $('#shopcoins').textContent = st.coins;
+  const pals = [['night', 'Night'], ...SHOP.filter(s => s.pal && st.owned.includes(s.id)).map(s => [s.id, s.name.replace(' sky', '')])];
+  $('#shopgrid').innerHTML = SHOP.map(s => {
+    const own = st.owned.includes(s.id), need = s.price - st.coins;
+    let act;
+    if (!own) act = `<button class="sa-btn ${need > 0 ? '' : 'hot'}" type="button" data-buy="${s.id}" ${need > 0 ? 'disabled' : ''}>${need > 0 ? `Need ${need} more` : `Buy · ${s.price}`}</button>`;
+    else if (s.toggle) { const on = st.on[s.id] !== false; act = `<button class="sa-btn ${on ? 'hot' : ''}" type="button" data-tog="${s.id}" aria-pressed="${on}">${on ? 'On' : 'Off'}</button>` }
+    else if (s.pal) act = `<button class="sa-btn ${st.pal === s.id ? 'hot' : ''}" type="button" data-pal="${s.id}">${st.pal === s.id ? 'In the sky' : 'Paint it'}</button>`;
+    else act = '';
+    return `<div class="item${own ? ' own' : ''}"><div class="ih"><b>${esc(s.name)}</b><span class="price"><i class="coin"></i>${s.price}</span></div><p>${own && s.fact ? `<span class="fact">${esc(s.fact)}</span>` : esc(s.desc)}</p>${act}</div>`;
+  }).join('') + (pals.length > 1 ? `<div class="item"><div class="ih"><b>Sky colours you own</b></div><p>Switch back any time.</p><div class="row">${pals.map(([k, v]) => `<button class="sa-btn ${st.pal === k ? 'hot' : ''}" type="button" data-pal="${k}">${v}</button>`).join('')}</div></div>` : '');
+}
+if (mix) $('#shopgrid').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.buy) {
+    const s = SHOP.find(x => x.id === b.dataset.buy); if (!s || st.owned.includes(s.id) || st.coins < s.price) return;
+    st.coins -= s.price; st.owned.push(s.id); if (s.pal) st.pal = s.id; save(); buySnd();
+    msg(`[You bought "${s.name}".]`, 'g');
+    if (s.fact) setTimeout(() => msg(`[Fun fact] ${s.fact}`, 'c', 9000), 500);
+    if (s.pal) setTimeout(() => msg('[The sky is being repainted.]'), 500);
+    setTimeout(() => msg('[The constellation "The Miser Who Waits a Day" winces at your spending.]', 'c'), 1300);
+    applyShop(); render(true);
+  } else if (b.dataset.tog) { const k = b.dataset.tog; st.on[k] = st.on[k] === false; save(); applyShop(); drawShop() }
+  else if (b.dataset.pal) { st.pal = b.dataset.pal; save(); applyShop(); drawShop(); msg('[The sky is being repainted.]') }
+});
 
 /* ---------- scenario dialog ---------- */
 const dlg = $('#dlg'), demoEls = {};
@@ -138,7 +205,7 @@ function openScen(i) {
   if (!dlg.open) dlg.showModal(); dlg.appendChild(box); dlg.scrollTop = 0;
   msg(`[You have entered Sub-scenario #${i + 2}.]`);
 }
-const closeDlg = () => { Object.values(demoEls).forEach(d => d.stopLoop && d.stopLoop()); dlg.close() };
+const closeDlg = () => dlg.close();
 $('.close', dlg).addEventListener('click', closeDlg);
 dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg() });
 dlg.addEventListener('close', () => { Object.values(demoEls).forEach(d => d.stopLoop && d.stopLoop()); document.body.appendChild(box) });
@@ -147,12 +214,16 @@ document.addEventListener('click', e => { const a = e.target.closest('.sa-proof 
 $('#accept').addEventListener('click', () => msg('[You have accepted Main Scenario #1.]'));
 
 /* ---------- background ---------- */
-let bg = null;
 if (mix) {
   const P = [[.14, .12], [.3, .26], [.46, .1], [.6, .24], [.76, .14], [.88, .32]];
-  SAStarry($('#bg'), { stars: F.map((f, i) => ({ n: f.title, id: f.id, x: P[i][0], y: P[i][1] })), scenery: false, onStar: id => openScen(F.findIndex(f => f.id === id)), label: 'A swirling painted night sky. Six stars are projects; click one to enter its scenario.' });
-} else bg = space($('#bg'));
-function space(host) {
+  sky = SAStarry($('#bg'), { stars: F.map((f, i) => ({ n: f.title, id: f.id, x: P[i][0], y: P[i][1] })), scenery: false,
+    onStar: id => openScen(F.findIndex(f => f.id === id)),
+    onPaint: () => earn(20, '[Hidden feature found: you can paint the sky.]', 'paint'),
+    label: 'A swirling painted night sky. Six stars are projects; click one to enter its scenario, or click the dark to paint a swirl.' });
+  $$('#scen .win').forEach(w => { const id = w.id; w.addEventListener('pointerenter', () => sky.hi(id)); w.addEventListener('pointerleave', () => sky.hi(null)); w.addEventListener('focusin', () => sky.hi(id)); w.addEventListener('focusout', () => sky.hi(null)) });
+  applyShop();
+} else space = spaceBg($('#bg'));
+function spaceBg(host) {
   const cv = document.createElement('canvas'); cv.style.cssText = 'width:100%;height:100%;display:block'; host.appendChild(cv); const c = cv.getContext('2d');
   let W, H, stars = [], cons = [], lit = [];
   const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
@@ -167,20 +238,31 @@ function space(host) {
       pts.forEach(p => { c.fillStyle = on ? '#ffe9a6' : 'rgba(180,215,255,.6)'; c.beginPath(); c.arc(p.x, p.y, on ? 2.6 : 1.8, 0, 7); c.fill() }) });
   };
   size(); addEventListener('resize', size);
-  let last = 0; const loop = t => { requestAnimationFrame(loop); if (t - last < 50) return; last = t; draw(t) };
+  let last = 0; const loop = t => { requestAnimationFrame(loop); if (document.hidden || t - last < 50) return; last = t; draw(t) };
   if (reduce) draw(0); else requestAnimationFrame(loop);
   return { lit: l => { lit = l; if (reduce) draw(0) } };
 }
 
-/* ---------- intro & ambient messages ---------- */
-render();
-setTimeout(() => msg('[A new visitor has entered the scenario.]'), 400);
-setTimeout(() => msg('[Main Scenario #1 has begun.]'), 1500);
-setTimeout(() => msg('[Several constellations are watching you.]', 'c'), 2600);
+/* ---------- intro: cinematic once per visit in mix, corner messages otherwise ---------- */
+drawSnd(); render();
+const corner = () => { setTimeout(() => msg('[A new visitor has entered the scenario.]'), 400); setTimeout(() => msg('[Main Scenario #1 has begun.]'), 1500); setTimeout(() => msg('[Several constellations are watching you.]', 'c'), 2600) };
+let seen = false; try { seen = sessionStorage.getItem('sa-intro') === '1'; sessionStorage.setItem('sa-intro', '1') } catch (e) {}
+if (mix && !reduce && !seen) {
+  document.body.insertAdjacentHTML('beforeend', '<div id="opening" role="status"><div class="lines"></div><button type="button" class="skip">Skip</button></div>');
+  const ov = $("#opening"), lines = $('.lines', ov), L = ['[A new visitor has entered the scenario.]', '[Main Scenario #1 has begun.]', '[Several constellations are watching you.]'];
+  let done = false, timers = [];
+  const end = () => { if (done) return; done = true; timers.forEach(clearTimeout); ov.classList.add('gone'); setTimeout(() => ov.remove(), 900); removeEventListener('keydown', end) };
+  L.forEach((t, k) => timers.push(setTimeout(() => { const d = document.createElement('div'); d.className = k === 2 ? 'c' : ''; lines.appendChild(d); let i = 0; const tick = () => { d.textContent = t.slice(0, ++i); if (i < t.length) setTimeout(tick, 22) }; tick() }, 250 + k * 1050)));
+  timers.push(setTimeout(end, 3900));
+  ov.addEventListener('click', end); addEventListener('keydown', end);
+} else corner();
+
 const AMB = { skills: ['[The constellation "The Librarian Who Cites Sources" checks that every skill has a source.]', 'c'], log: ['[Story log opened. Reading previous scenarios.]'], achieve: ['[The constellation "The Keeper of the Held-Out Set" respects a peer-reviewed paper.]', 'c'], contract: ['[You found the most important window.]', 'g'] };
-const amb = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && AMB[e.target.id]) { msg(...AMB[e.target.id]); delete AMB[e.target.id]; amb.unobserve(e.target) } }), { threshold: .35 });
+const amb = new IntersectionObserver(es => es.forEach(e => { const id = e.target.id; if (e.isIntersecting && AMB[id]) { msg(...AMB[id]); delete AMB[id]; amb.unobserve(e.target); setTimeout(() => earn(10, `[Explored: ${id === 'log' ? 'story log' : id}.]`, 'sec-' + id), 1200) } }), { threshold: .35 });
 Object.keys(AMB).forEach(id => amb.observe(document.getElementById(id)));
 
-const term = SAR.terminal({ prompt: 'system@scenario: ~', greet: '[System] Terminal access granted. Type "help".', open: id => { const i = F.findIndex(f => f.id === id); i >= 0 ? openScen(i) : SAR.go(id) } });
+const term = SAR.terminal({ prompt: 'system@scenario: ~', greet: '[System] Terminal access granted. Type "help".',
+  onOpen: () => earn(50, '[Hidden feature found: the terminal.]', 'term'),
+  open: id => { const i = F.findIndex(f => f.id === id); i >= 0 ? openScen(i) : SAR.go(id) } });
 $('#tbtn').addEventListener('click', term.toggle);
 }

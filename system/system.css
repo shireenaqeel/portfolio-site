@@ -107,3 +107,32 @@ body.mix .win,body.mix .sh,body.mix .lede,body.mix .sa-filters{pointer-events:au
 body.mix header{background:rgba(10,18,52,.72)}
 dialog #msgs{left:auto;right:16px;width:min(380px,calc(100vw - 32px))}
 @media (max-width:560px){.kv,.scen .kv{grid-template-columns:minmax(0,1fr);gap:0 0}.kv dt{font-size:13px;margin-top:8px}.msg{font-size:13px;padding:8px 11px}}
+/* HUD extras */
+a.pill{color:var(--ink);text-decoration:none}
+a.pill:hover{border-color:var(--gold)}
+button.pill{color:var(--mute);cursor:pointer;min-height:34px;font-family:inherit}
+button.pill[aria-pressed="false"]{opacity:.6}
+@media (max-width:700px){.pill.cl,.pill.snd{display:none}}
+/* Star Shop */
+.shophead{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.shop .item{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(7,11,24,.45)}
+.shop .item.own{border-color:rgba(255,215,106,.55);box-shadow:inset 0 0 22px rgba(255,215,106,.08)}
+.shop .ih{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.shop .price{display:inline-flex;align-items:center;gap:5px;color:var(--gold);font-weight:800;font-size:14px}
+.shop p{margin:0;color:var(--mute);font-size:14.5px;flex:1}
+.shop .fact{color:var(--ink)}
+.shop .row{display:flex;gap:8px;flex-wrap:wrap}
+.shop .sa-btn{align-self:flex-start}
+.shop .sa-btn[disabled]{opacity:.55;cursor:not-allowed}
+/* opening cinematic */
+#opening{position:fixed;inset:0;z-index:200;background:#03060f;display:grid;place-items:center;padding:24px;transition:opacity .9s,visibility .9s;cursor:pointer}
+#opening.gone{opacity:0;visibility:hidden}
+#opening .lines{display:grid;gap:14px;max-width:560px;width:100%}
+#opening .lines div{font-weight:700;font-size:clamp(16px,2.4vw,21px);color:var(--acc);padding:12px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(124,196,255,.06);animation:pop .4s both}
+#opening .lines div.c{color:var(--gold);border-color:rgba(255,215,106,.45)}
+#opening .skip{position:absolute;right:20px;bottom:20px;font:inherit;font-size:14px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+button.pill.snd{width:36px;justify-content:center;padding:6px 0;font-size:16px}
+@media (max-width:1240px){header nav a[href="#achieve"],header nav a[href="#log"]{display:none}}
+body.mix section>.wrap>.sh,body.mix section>.wrap>.lede{text-shadow:0 1px 2px rgba(5,10,30,.9),0 0 18px rgba(5,10,30,.85)}
+body.mix section>.wrap>.lede{color:var(--ink);background:rgba(7,11,24,.55);display:inline-block;padding:6px 12px;border-radius:10px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
